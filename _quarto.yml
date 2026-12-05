@@ -20,6 +20,8 @@ website:
             href: broadwaymusicals.qmd
           - text: Forbes
             href: forbes.qmd
+          - text: Stanford Open Policing
+            href: stanfordopenpolicing.qmd
     
 
 format:
