@@ -152,5 +152,12 @@
     "title": "Forbes",
     "section": "References",
     "text": "References\nLeetaru, K. (2016, August 24). The big data era of mosaicked deidentification: Can we anonymize data anymore? Forbes. https://www.forbes.com/sites/kalevleetaru/2016/08/24/the-big-data-era-of-mosaicked-deidentification-can-we-anonymize-data-anymore/\nNarayanan, A., & Shmatikov, V. (2008). Robust de-anonymization of large sparse datasets. In 2008 IEEE Symposium on Security and Privacy (pp. 111-125). IEEE. https://arxiv.org/abs/cs/0610105"
+  },
+  {
+    "objectID": "stanfordopenpolicing.html",
+    "href": "stanfordopenpolicing.html",
+    "title": "Analysis of Stanford Open Policing Project Data",
+    "section": "",
+    "text": "Code\nSys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)\n\ncon_traffic &lt;- DBI::dbConnect(\n\n  RMariaDB::MariaDB(),\n\n  dbname = \"traffic\",\n\n  host = Sys.getenv(\"TRAFFIC_HOST\"),\n\n  user = Sys.getenv(\"TRAFFIC_USER\"),\n\n  password = Sys.getenv(\"TRAFFIC_PWD\")\n\n)"
   }
 ]
