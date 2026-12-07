@@ -156,8 +156,50 @@
   {
     "objectID": "stanfordopenpolicing.html",
     "href": "stanfordopenpolicing.html",
-    "title": "Analysis of Stanford Open Policing Project Data",
+    "title": "Racial Differences in Traffic Stop Searches",
     "section": "",
-    "text": "Code\nSys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)\n\ncon_traffic &lt;- DBI::dbConnect(\n\n  RMariaDB::MariaDB(),\n\n  dbname = \"traffic\",\n\n  host = Sys.getenv(\"TRAFFIC_HOST\"),\n\n  user = Sys.getenv(\"TRAFFIC_USER\"),\n\n  password = Sys.getenv(\"TRAFFIC_PWD\")\n\n)"
+    "text": "For this project, I wanted to look at traffic stops and see whether search rates differed between racial groups. I decided to compare Oakland, San Francisco, and San Diego using data from the Stanford Open Policing Project. I also wanted to see whether search rates changed over time in these three cities."
+  },
+  {
+    "objectID": "stanfordopenpolicing.html#introduction",
+    "href": "stanfordopenpolicing.html#introduction",
+    "title": "Racial Differences in Traffic Stop Searches",
+    "section": "",
+    "text": "For this project, I wanted to look at traffic stops and see whether search rates differed between racial groups. I decided to compare Oakland, San Francisco, and San Diego using data from the Stanford Open Policing Project. I also wanted to see whether search rates changed over time in these three cities."
+  },
+  {
+    "objectID": "stanfordopenpolicing.html#data-and-sources",
+    "href": "stanfordopenpolicing.html#data-and-sources",
+    "title": "Racial Differences in Traffic Stop Searches",
+    "section": "Data and Sources",
+    "text": "Data and Sources\nI used three tables from the MariaDB traffic database:\n\nca_oakland_2020_04_01\nca_san_francisco_2020_04_01\nca_san_diego_2020_04_01\n\nThe data comes from the Stanford Open Policing Project, which collects information about traffic stops across the United States.\nI focused on January 2014 through June 2016 so that I could compare the same time period across all three cities. The main columns I used were date, subject_race, and search_conducted.\nSources:\nPierson, E., Simoiu, C., Overgoor, J., et al. (2020). A large-scale analysis of racial disparities in police stops across the United States. Nature Human Behaviour.\nStanford Open Policing Project. https://openpolicing.stanford.edu/data/"
+  },
+  {
+    "objectID": "stanfordopenpolicing.html#connecting-to-the-database",
+    "href": "stanfordopenpolicing.html#connecting-to-the-database",
+    "title": "Racial Differences in Traffic Stop Searches",
+    "section": "Connecting to the Database",
+    "text": "Connecting to the Database\n\n\nShow code\nSys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)\n\ncon_traffic &lt;- DBI::dbConnect(\n  RMariaDB::MariaDB(),\n  dbname = \"traffic\",\n  host = Sys.getenv(\"TRAFFIC_HOST\"),\n  user = Sys.getenv(\"TRAFFIC_USER\"),\n  password = Sys.getenv(\"TRAFFIC_PWD\")\n)"
+  },
+  {
+    "objectID": "stanfordopenpolicing.html#research-question-1-do-search-rates-differ-by-race-and-city",
+    "href": "stanfordopenpolicing.html#research-question-1-do-search-rates-differ-by-race-and-city",
+    "title": "Racial Differences in Traffic Stop Searches",
+    "section": "Research Question 1: Do Search Rates Differ by Race and City?",
+    "text": "Research Question 1: Do Search Rates Differ by Race and City?\nFirst, I combined the three tables so I could compare search rates across the cities. I counted the total number of stops and searches for each racial group and calculated the percentage of stops that resulted in a search.\n\n\nShow code\nsearch_query &lt;- \"\nWITH all_stops AS (\n    SELECT 'Oakland' AS city, date, subject_race, search_conducted\n    FROM ca_oakland_2020_04_01\n\n    UNION ALL\n\n    SELECT 'San Francisco', date, subject_race, search_conducted\n    FROM ca_san_francisco_2020_04_01\n\n    UNION ALL\n\n    SELECT 'San Diego', date, subject_race, search_conducted\n    FROM ca_san_diego_2020_04_01\n)\n\nSELECT\n    city,\n    subject_race,\n    COUNT(*) AS total_stops,\n    SUM(search_conducted = 1) AS total_searches,\n    ROUND(100 * AVG(search_conducted = 1), 2) AS search_rate\nFROM all_stops\nWHERE date &gt;= '2014-01-01'\n    AND date &lt; '2016-07-01'\n    AND subject_race IS NOT NULL\n    AND search_conducted IS NOT NULL\nGROUP BY city, subject_race\nORDER BY city, search_rate DESC;\n\"\n\nsearch_results &lt;- DBI::dbGetQuery(con_traffic, search_query)\n\nknitr::kable(\n  search_results,\n  caption = \"Search Rates by Race and City (2014–2016)\"\n)\n\n\n\nSearch Rates by Race and City (2014–2016)\n\n\n\n\n\n\n\n\n\ncity\nsubject_race\ntotal_stops\ntotal_searches\nsearch_rate\n\n\n\n\nOakland\nblack\n43177\n15237\n35.29\n\n\nOakland\nhispanic\n14264\n3283\n23.02\n\n\nOakland\nasian/pacific islander\n4992\n692\n13.86\n\n\nOakland\nother\n2512\n343\n13.65\n\n\nOakland\nwhite\n9695\n1261\n13.01\n\n\nSan Diego\nblack\n34054\n3114\n9.14\n\n\nSan Diego\nhispanic\n93042\n5234\n5.63\n\n\nSan Diego\nasian/pacific islander\n26697\n762\n2.85\n\n\nSan Diego\nwhite\n131255\n3633\n2.77\n\n\nSan Diego\nother\n21274\n376\n1.77\n\n\nSan Francisco\nblack\n36182\n5477\n15.14\n\n\nSan Francisco\nhispanic\n30345\n1841\n6.07\n\n\nSan Francisco\nwhite\n77716\n1580\n2.03\n\n\nSan Francisco\nother\n34319\n577\n1.68\n\n\nSan Francisco\nasian/pacific islander\n39745\n494\n1.24\n\n\n\n\n\n\nSearch Rates by Race and City\n\n\nShow code\nlibrary(ggplot2)\n\nggplot(search_results, aes(x = subject_race, y = search_rate, fill = city)) +\n  geom_col(position = \"dodge\") +\n  labs(\n    title = \"Traffic Stop Search Rates by Race and City\",\n    x = \"Race\",\n    y = \"Search Rate (%)\",\n    fill = \"City\"\n  ) +\n  theme_minimal() +\n  theme(axis.text.x = element_text(angle = 30, hjust = 1))\n\n\n\n\n\n\n\n\n\nLooking at the results, Black drivers had the highest search rates in all three cities. In Oakland, the search rate for Black drivers was 35.29%, compared to 13.01% for white drivers. In San Diego, the rates were 9.14% and 2.77%, respectively. San Francisco also showed a difference, with 15.14% for Black drivers and 2.03% for white drivers.\nOakland had the highest search rates overall. These results show that search rates differed across racial groups and cities during this time period."
+  },
+  {
+    "objectID": "stanfordopenpolicing.html#research-question-2-how-do-search-rates-change-over-time",
+    "href": "stanfordopenpolicing.html#research-question-2-how-do-search-rates-change-over-time",
+    "title": "Racial Differences in Traffic Stop Searches",
+    "section": "Research Question 2: How Do Search Rates Change Over Time?",
+    "text": "Research Question 2: How Do Search Rates Change Over Time?\nFor my second question, I wanted to see whether search rates changed between 2014 and 2016. I used the same three tables and grouped the results by city and year.\n\n\nShow code\nyearly_query &lt;- \"\nWITH all_stops AS (\n    SELECT 'Oakland' AS city, date, search_conducted\n    FROM ca_oakland_2020_04_01\n\n    UNION ALL\n\n    SELECT 'San Francisco', date, search_conducted\n    FROM ca_san_francisco_2020_04_01\n\n    UNION ALL\n\n    SELECT 'San Diego', date, search_conducted\n    FROM ca_san_diego_2020_04_01\n)\n\nSELECT\n    city,\n    YEAR(date) AS year,\n    COUNT(*) AS total_stops,\n    SUM(search_conducted = 1) AS total_searches,\n    ROUND(100 * AVG(search_conducted = 1), 2) AS search_rate\nFROM all_stops\nWHERE date &gt;= '2014-01-01'\n    AND date &lt; '2016-07-01'\n    AND search_conducted IS NOT NULL\nGROUP BY city, YEAR(date)\nORDER BY year, city;\n\"\n\nyearly_results &lt;- DBI::dbGetQuery(con_traffic, yearly_query)\n\nknitr::kable(\n  yearly_results,\n  caption = \"Yearly Search Rates by City\"\n)\n\n\n\nYearly Search Rates by City\n\n\ncity\nyear\ntotal_stops\ntotal_searches\nsearch_rate\n\n\n\n\nOakland\n2014\n31515\n8289\n26.30\n\n\nSan Diego\n2014\n139359\n6855\n4.92\n\n\nSan Francisco\n2014\n91961\n3871\n4.21\n\n\nOakland\n2015\n24647\n6751\n27.39\n\n\nSan Diego\n2015\n112736\n4251\n3.77\n\n\nSan Francisco\n2015\n85998\n4198\n4.88\n\n\nOakland\n2016\n18478\n5776\n31.26\n\n\nSan Diego\n2016\n55179\n2022\n3.66\n\n\nSan Francisco\n2016\n40348\n1900\n4.71\n\n\n\n\n\n\nSearch Rates Over Time\n\n\nShow code\nggplot(yearly_results, aes(x = year, y = search_rate, color = city, group = city)) +\n  geom_line() +\n  geom_point() +\n  labs(\n    title = \"Yearly Traffic Stop Search Rates\",\n    x = \"Year\",\n    y = \"Search Rate (%)\",\n    color = \"City\"\n  ) +\n  theme_minimal()\n\n\n\n\n\n\n\n\n\nThe yearly results help show whether search rates changed over time in each city. The 2016 results only include January through June, so they do not represent a full year."
+  },
+  {
+    "objectID": "stanfordopenpolicing.html#conclusion",
+    "href": "stanfordopenpolicing.html#conclusion",
+    "title": "Racial Differences in Traffic Stop Searches",
+    "section": "Conclusion",
+    "text": "Conclusion\nOverall, I found that search rates differed across racial groups in all three cities. Black drivers had the highest recorded search rates in Oakland, San Diego, and San Francisco. Comparing the cities also showed that Oakland had higher search rates overall. While the data shows differences in search rates, it does not explain why they occurred. Other factors surrounding each traffic stop could also have affected whether a search took place."
   }
 ]

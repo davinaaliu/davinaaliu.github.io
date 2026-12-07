@@ -1,29 +1,178 @@
 ---
-title: "Analysis of Stanford Open Policing Project Data"
+title: "Racial Differences in Traffic Stop Searches"
+author: "Davina Liu"
 format:
   html:
+    toc: true
     code-fold: true
-    warning: false
-    message: false
-    error: false
+    code-summary: "Show code"
+    code-tools: true
+execute: 
+  message: false
+  warning: false
 ---
 
-```{r}
+## Introduction
 
+For this project, I wanted to look at traffic stops and see whether search rates differed between racial groups. I decided to compare Oakland, San Francisco, and San Diego using data from the Stanford Open Policing Project. I also wanted to see whether search rates changed over time in these three cities.
+
+## Data and Sources
+
+I used three tables from the MariaDB traffic database:
+
+- `ca_oakland_2020_04_01`
+- `ca_san_francisco_2020_04_01`
+- `ca_san_diego_2020_04_01`
+
+The data comes from the [Stanford Open Policing Project](https://openpolicing.stanford.edu/data/), which collects information about traffic stops across the United States.
+
+I focused on January 2014 through June 2016 so that I could compare the same time period across all three cities. The main columns I used were `date`, `subject_race`, and `search_conducted`.
+
+**Sources:**
+
+Pierson, E., Simoiu, C., Overgoor, J., et al. (2020). A large-scale analysis of racial disparities in police stops across the United States. *Nature Human Behaviour*.
+
+Stanford Open Policing Project. https://openpolicing.stanford.edu/data/
+
+## Connecting to the Database
+
+```{r}
 Sys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)
 
 con_traffic <- DBI::dbConnect(
-
   RMariaDB::MariaDB(),
-
   dbname = "traffic",
-
   host = Sys.getenv("TRAFFIC_HOST"),
-
   user = Sys.getenv("TRAFFIC_USER"),
-
   password = Sys.getenv("TRAFFIC_PWD")
+)
+```
 
+## Research Question 1: Do Search Rates Differ by Race and City?
+
+First, I combined the three tables so I could compare search rates across the cities. I counted the total number of stops and searches for each racial group and calculated the percentage of stops that resulted in a search.
+
+```{r}
+search_query <- "
+WITH all_stops AS (
+    SELECT 'Oakland' AS city, date, subject_race, search_conducted
+    FROM ca_oakland_2020_04_01
+
+    UNION ALL
+
+    SELECT 'San Francisco', date, subject_race, search_conducted
+    FROM ca_san_francisco_2020_04_01
+
+    UNION ALL
+
+    SELECT 'San Diego', date, subject_race, search_conducted
+    FROM ca_san_diego_2020_04_01
 )
 
+SELECT
+    city,
+    subject_race,
+    COUNT(*) AS total_stops,
+    SUM(search_conducted = 1) AS total_searches,
+    ROUND(100 * AVG(search_conducted = 1), 2) AS search_rate
+FROM all_stops
+WHERE date >= '2014-01-01'
+    AND date < '2016-07-01'
+    AND subject_race IS NOT NULL
+    AND search_conducted IS NOT NULL
+GROUP BY city, subject_race
+ORDER BY city, search_rate DESC;
+"
+
+search_results <- DBI::dbGetQuery(con_traffic, search_query)
+
+knitr::kable(
+  search_results,
+  caption = "Search Rates by Race and City (2014–2016)"
+)
 ```
+
+### Search Rates by Race and City
+
+```{r}
+library(ggplot2)
+
+ggplot(search_results, aes(x = subject_race, y = search_rate, fill = city)) +
+  geom_col(position = "dodge") +
+  labs(
+    title = "Traffic Stop Search Rates by Race and City",
+    x = "Race",
+    y = "Search Rate (%)",
+    fill = "City"
+  ) +
+  theme_minimal() +
+  theme(axis.text.x = element_text(angle = 30, hjust = 1))
+```
+
+Looking at the results, Black drivers had the highest search rates in all three cities. In Oakland, the search rate for Black drivers was 35.29%, compared to 13.01% for white drivers. In San Diego, the rates were 9.14% and 2.77%, respectively. San Francisco also showed a difference, with 15.14% for Black drivers and 2.03% for white drivers.
+
+Oakland had the highest search rates overall. These results show that search rates differed across racial groups and cities during this time period.
+
+## Research Question 2: How Do Search Rates Change Over Time?
+
+For my second question, I wanted to see whether search rates changed between 2014 and 2016. I used the same three tables and grouped the results by city and year.
+
+```{r}
+yearly_query <- "
+WITH all_stops AS (
+    SELECT 'Oakland' AS city, date, search_conducted
+    FROM ca_oakland_2020_04_01
+
+    UNION ALL
+
+    SELECT 'San Francisco', date, search_conducted
+    FROM ca_san_francisco_2020_04_01
+
+    UNION ALL
+
+    SELECT 'San Diego', date, search_conducted
+    FROM ca_san_diego_2020_04_01
+)
+
+SELECT
+    city,
+    YEAR(date) AS year,
+    COUNT(*) AS total_stops,
+    SUM(search_conducted = 1) AS total_searches,
+    ROUND(100 * AVG(search_conducted = 1), 2) AS search_rate
+FROM all_stops
+WHERE date >= '2014-01-01'
+    AND date < '2016-07-01'
+    AND search_conducted IS NOT NULL
+GROUP BY city, YEAR(date)
+ORDER BY year, city;
+"
+
+yearly_results <- DBI::dbGetQuery(con_traffic, yearly_query)
+
+knitr::kable(
+  yearly_results,
+  caption = "Yearly Search Rates by City"
+)
+```
+
+### Search Rates Over Time
+
+```{r}
+ggplot(yearly_results, aes(x = year, y = search_rate, color = city, group = city)) +
+  geom_line() +
+  geom_point() +
+  labs(
+    title = "Yearly Traffic Stop Search Rates",
+    x = "Year",
+    y = "Search Rate (%)",
+    color = "City"
+  ) +
+  theme_minimal()
+```
+
+The yearly results help show whether search rates changed over time in each city. The 2016 results only include January through June, so they do not represent a full year.
+
+## Conclusion
+
+Overall, I found that search rates differed across racial groups in all three cities. Black drivers had the highest recorded search rates in Oakland, San Diego, and San Francisco. Comparing the cities also showed that Oakland had higher search rates overall. While the data shows differences in search rates, it does not explain why they occurred. Other factors surrounding each traffic stop could also have affected whether a search took place.
