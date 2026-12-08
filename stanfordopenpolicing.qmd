@@ -7,7 +7,7 @@ format:
     code-fold: true
     code-summary: "Show code"
     code-tools: true
-execute: 
+execute:
   message: false
   warning: false
 ---
@@ -39,7 +39,7 @@ Stanford Open Policing Project. https://openpolicing.stanford.edu/data/
 ```{r}
 Sys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)
 
-con_traffic <- DBI::dbConnect(
+traffic <- DBI::dbConnect(
   RMariaDB::MariaDB(),
   dbname = "traffic",
   host = Sys.getenv("TRAFFIC_HOST"),
@@ -52,9 +52,16 @@ con_traffic <- DBI::dbConnect(
 
 First, I combined the three tables so I could compare search rates across the cities. I counted the total number of stops and searches for each racial group and calculated the percentage of stops that resulted in a search.
 
-```{r}
-search_query <- "
-WITH all_stops AS (
+```{sql}
+--| connection: traffic
+
+SELECT
+    city,
+    subject_race,
+    COUNT(*) AS total_stops,
+    SUM(search_conducted = 1) AS total_searches,
+    ROUND(100 * AVG(search_conducted = 1), 2) AS search_rate
+FROM (
     SELECT 'Oakland' AS city, date, subject_race, search_conducted
     FROM ca_oakland_2020_04_01
 
@@ -67,35 +74,44 @@ WITH all_stops AS (
 
     SELECT 'San Diego', date, subject_race, search_conducted
     FROM ca_san_diego_2020_04_01
-)
-
-SELECT
-    city,
-    subject_race,
-    COUNT(*) AS total_stops,
-    SUM(search_conducted = 1) AS total_searches,
-    ROUND(100 * AVG(search_conducted = 1), 2) AS search_rate
-FROM all_stops
+) AS all_stops
 WHERE date >= '2014-01-01'
     AND date < '2016-07-01'
     AND subject_race IS NOT NULL
     AND search_conducted IS NOT NULL
 GROUP BY city, subject_race
 ORDER BY city, search_rate DESC;
-"
-
-search_results <- DBI::dbGetQuery(con_traffic, search_query)
-
-knitr::kable(
-  search_results,
-  caption = "Search Rates by Race and City (2014–2016)"
-)
 ```
 
 ### Search Rates by Race and City
 
 ```{r}
 library(ggplot2)
+
+search_results <- DBI::dbGetQuery(traffic, "
+    SELECT
+        city,
+        subject_race,
+        COUNT(*) AS total_stops,
+        SUM(search_conducted = 1) AS total_searches,
+        ROUND(100 * AVG(search_conducted = 1), 2) AS search_rate
+    FROM (
+        SELECT 'Oakland' AS city, date, subject_race, search_conducted
+        FROM ca_oakland_2020_04_01
+        UNION ALL
+        SELECT 'San Francisco', date, subject_race, search_conducted
+        FROM ca_san_francisco_2020_04_01
+        UNION ALL
+        SELECT 'San Diego', date, subject_race, search_conducted
+        FROM ca_san_diego_2020_04_01
+    ) AS all_stops
+    WHERE date >= '2014-01-01'
+        AND date < '2016-07-01'
+        AND subject_race IS NOT NULL
+        AND search_conducted IS NOT NULL
+    GROUP BY city, subject_race
+    ORDER BY city, search_rate DESC
+")
 
 ggplot(search_results, aes(x = subject_race, y = search_rate, fill = city)) +
   geom_col(position = "dodge") +
@@ -105,8 +121,7 @@ ggplot(search_results, aes(x = subject_race, y = search_rate, fill = city)) +
     y = "Search Rate (%)",
     fill = "City"
   ) +
-  theme_minimal() +
-  theme(axis.text.x = element_text(angle = 30, hjust = 1))
+  theme_minimal()
 ```
 
 Looking at the results, Black drivers had the highest search rates in all three cities. In Oakland, the search rate for Black drivers was 35.29%, compared to 13.01% for white drivers. In San Diego, the rates were 9.14% and 2.77%, respectively. San Francisco also showed a difference, with 15.14% for Black drivers and 2.03% for white drivers.
@@ -117,9 +132,16 @@ Oakland had the highest search rates overall. These results show that search rat
 
 For my second question, I wanted to see whether search rates changed between 2014 and 2016. I used the same three tables and grouped the results by city and year.
 
-```{r}
-yearly_query <- "
-WITH all_stops AS (
+```{sql}
+--| connection: traffic
+
+SELECT
+    city,
+    YEAR(date) AS year,
+    COUNT(*) AS total_stops,
+    SUM(search_conducted = 1) AS total_searches,
+    ROUND(100 * AVG(search_conducted = 1), 2) AS search_rate
+FROM (
     SELECT 'Oakland' AS city, date, search_conducted
     FROM ca_oakland_2020_04_01
 
@@ -132,33 +154,41 @@ WITH all_stops AS (
 
     SELECT 'San Diego', date, search_conducted
     FROM ca_san_diego_2020_04_01
-)
-
-SELECT
-    city,
-    YEAR(date) AS year,
-    COUNT(*) AS total_stops,
-    SUM(search_conducted = 1) AS total_searches,
-    ROUND(100 * AVG(search_conducted = 1), 2) AS search_rate
-FROM all_stops
+) AS all_stops
 WHERE date >= '2014-01-01'
     AND date < '2016-07-01'
     AND search_conducted IS NOT NULL
 GROUP BY city, YEAR(date)
 ORDER BY year, city;
-"
-
-yearly_results <- DBI::dbGetQuery(con_traffic, yearly_query)
-
-knitr::kable(
-  yearly_results,
-  caption = "Yearly Search Rates by City"
-)
 ```
 
 ### Search Rates Over Time
 
 ```{r}
+yearly_results <- DBI::dbGetQuery(traffic, "
+    SELECT
+        city,
+        YEAR(date) AS year,
+        COUNT(*) AS total_stops,
+        SUM(search_conducted = 1) AS total_searches,
+        ROUND(100 * AVG(search_conducted = 1), 2) AS search_rate
+    FROM (
+        SELECT 'Oakland' AS city, date, search_conducted
+        FROM ca_oakland_2020_04_01
+        UNION ALL
+        SELECT 'San Francisco', date, search_conducted
+        FROM ca_san_francisco_2020_04_01
+        UNION ALL
+        SELECT 'San Diego', date, search_conducted
+        FROM ca_san_diego_2020_04_01
+    ) AS all_stops
+    WHERE date >= '2014-01-01'
+        AND date < '2016-07-01'
+        AND search_conducted IS NOT NULL
+    GROUP BY city, YEAR(date)
+    ORDER BY year, city
+")
+
 ggplot(yearly_results, aes(x = year, y = search_rate, color = city, group = city)) +
   geom_line() +
   geom_point() +
