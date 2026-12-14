@@ -24,6 +24,7 @@ website:
             href: stanfordopenpolicing.qmd
       - text: Website Presentation
         href: presentation.qmd
+        target: _blank
     
 
 format:
