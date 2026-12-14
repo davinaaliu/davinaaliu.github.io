@@ -16,20 +16,14 @@ execute:
   message: false
 ---
 
+## Before Photos
+
 :::: {.columns}
-
 ::: {.column width="50%"}
-![](photo1.png){width="95%"}
+![](photo1.png){width="100%"}
 :::
-
 ::: {.column width="50%"}
-![](photo2.png){width="95%"}
+![](photo2.png){width="100%"}
 :::
-
-Before photos of my website
-
 ::::
-
----
-
 
