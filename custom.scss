@@ -1,0 +1,40 @@
+/*-- scss:defaults --*/
+
+// 1. Google Fonts (Playfair Display for headings + DM Sans for body)
+@import url('https://googleapis.com');
+
+// 2. Light Green & Pink Palette
+$body-bg: #e2fbed;                    // Soft mint / sage green background
+$body-color: #1b3626;                 // Deep forest green text (easy to read)
+$presentation-heading-color: #c23b68; // Rose pink slide titles
+$link-color: #d64576;                 // Bright pink links & highlights
+$code-block-bg: #fce7f0;              // Soft blush pink code boxes
+$selection-bg: #f9c6dc;               // Pastel pink text highlight
+
+// 3. Fonts
+$font-family-sans-serif: 'DM Sans', sans-serif;
+$presentation-heading-font: 'Playfair Display', serif;
+
+/*-- scss:rules --*/
+
+// Title slide styling
+.reveal .title-slide h1 {
+  color: #c23b68;
+}
+
+.reveal .title-slide .subtitle,
+.reveal .title-slide .quarto-title-author-name {
+  color: #2d5a3f;
+}
+
+// Soft pink divider line under slide titles
+.reveal .slide h2 {
+  border-bottom: 3px solid #f7bfd8;
+  padding-bottom: 0.25em;
+  margin-bottom: 0.6em;
+}
+
+// Pink bullet markers
+.reveal ul li::marker {
+  color: #d64576;
+}
