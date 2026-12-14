@@ -5,6 +5,7 @@ subtitle: "December 18, 2026"
 format:
   revealjs:
     theme: [default, custom.scss]
+    footer: "[← Back to Home](index.html)"
     scrollable: true
     slide-number: true
     show-slide-number: all
