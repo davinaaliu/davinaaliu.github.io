@@ -22,6 +22,8 @@ website:
             href: forbes.qmd
           - text: Stanford Open Policing
             href: stanfordopenpolicing.qmd
+      - text: Website Presentation
+        href: presentation.qmd
     
 
 format:
