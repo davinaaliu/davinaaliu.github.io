@@ -7,9 +7,9 @@ format:
     code-fold: true
     code-summary: "Show code"
     code-tools: true
-execute: 
-  message: false
+execute:
   warning: false
+  message: false
 ---
 
 ## The scenario
