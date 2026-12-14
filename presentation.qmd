@@ -26,6 +26,8 @@ execute:
 ![](photo2.png){width="95%"}
 :::
 
+Before photos of my website
+
 ::::
 
 ---
