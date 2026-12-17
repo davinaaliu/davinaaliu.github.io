@@ -111,8 +111,7 @@ album_ratings |>
   geom_point(size = 3) +
   geom_smooth(method = "lm", se = FALSE) +
   labs(
-    title = "Do Longer Taylor Swift Albums 
-Receive Higher Ratings?",
+    title = "Do Longer Taylor Swift Albums Receive Higher Ratings?",
     x = "Number of Songs on Album",
     y = "Album Rating",
     caption = "Sources: TidyTuesday, October 17, 2023."
