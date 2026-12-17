@@ -163,9 +163,9 @@
   {
     "objectID": "friends.html",
     "href": "friends.html",
-    "title": "Friends",
+    "title": "Friends: Dialogue and Episode Ratings",
     "section": "",
-    "text": "Show code\nlibrary(tidyverse)\n\n\n\n\nShow code\nfriends &lt;- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2020/2020-09-08/friends.csv')\nfriends_emotions &lt;- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2020/2020-09-08/friends_emotions.csv')\nfriends_info &lt;- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2020/2020-09-08/friends_info.csv')\n\n\n\n\nShow code\nmain_cast &lt;- c(\"Monica Geller\", \"Rachel Green\", \"Phoebe Buffay\", \"Chandler Bing\", \"Joey Tribbiani\", \"Ross Geller\")\n\nfriends |&gt;\n  filter(speaker %in% main_cast) |&gt;\n  count(season, episode, speaker, name = \"n_lines\") |&gt;\n  left_join(friends_info, by = c(\"season\", \"episode\")) |&gt;\n  filter(!is.na(imdb_rating)) |&gt;\n  ggplot(aes(x = n_lines, y = imdb_rating)) +\n  geom_point(alpha = 0.4) +\n  geom_smooth(method = \"lm\", se = FALSE) +\n  facet_wrap(~speaker) +\n  labs(\n    title = \"Friends: lines per episode vs. IMDb rating\",\n    x = \"Lines spoken in the episode\",\n    y = \"IMDb rating\",\n    caption = \"Source: TidyTuesday 2020-09-08 (friends R package)\"\n  )\n\n\n\n\n\n\n\n\n\n\n\nShow code\nfriends |&gt;\n  filter(speaker %in% main_cast) |&gt;\n  count(season, episode, speaker, name = \"n_lines\") |&gt;\n  left_join(friends_info, by = c(\"season\", \"episode\")) |&gt;\n  filter(!is.na(imdb_rating)) |&gt;\n  group_by(speaker) |&gt;\n  summarize(correlation = cor(n_lines, imdb_rating))\n\n\n# A tibble: 6 × 2\n  speaker        correlation\n  &lt;chr&gt;                &lt;dbl&gt;\n1 Chandler Bing       0.0293\n2 Joey Tribbiani      0.0433\n3 Monica Geller       0.149 \n4 Phoebe Buffay       0.0560\n5 Rachel Green        0.0917\n6 Ross Geller         0.237 \n\n\nThis plot shows how many lines each main character in Friends speak in an episode compared with that episode’s IMDb rating. Each point is equal to one episode. Ross shows the strongest positive relationship of 0.23, while Chandler has the lowest correlation of 0.02. For all the characters though, the trend line is nearly flat, which suggests the number of lines is not strongly related to rating. The points are widely spread around every line, so line count alone doesn’t explain much of the variation in ratings.\nData source: TidyTuesday 2020-09-08: Friends\nOriginal source: Hvitfeldt E. friends: The Entire Transcript from Friends in Tidy Format. R package, https://github.com/EmilHvitfeldt/friends. The episode information came from Wikipedia and IMDb, and the transcripts come from the Emory NLP character-mining project."
+    "text": "Friends is a sitcom that follows six main characters and their lives: Rachel, Monica, Phoebe, Joey, Chandler, and Ross. Throughout the show, other characters also appear and contribute to the episodes.\nI wanted to explore whether the amount of dialogue different characters have in an episode is related to that episode’s IMDb rating. I looked at the six main characters individually and also compared dialogue from other characters with episode ratings.\nMy main questions are:\n\nDo episodes where the six main characters speak more tend to receive higher IMDb ratings?\nIs the amount of dialogue from other characters related to IMDb episode ratings?"
   },
   {
     "objectID": "presentation.html#before-photos-of-my-website",
@@ -250,5 +250,54 @@
     "title": "Do Longer Taylor Swift Albums Receive Higher Ratings?",
     "section": "Data Sources",
     "text": "Data Sources\nThe data for this project comes from TidyTuesday’s October 17, 2023 Taylor Swift dataset. The datasets were curated by W. Jake Thompson using information from the taylor R package.\nThe song dataset includes information about Taylor Swift’s songs, albums, and audio characteristics. The original data includes information from Genius and Spotify. The album dataset also includes album ratings.\nThompson, W. J. (2023, October 17). Taylor Swift TidyTuesday. https://github.com/rfordatascience/tidytuesday/tree/main/data/2023/2023-10-17\nGenius. (n.d.). Genius Song Lyrics and Song Data. https://genius.com/\nSpotify. (n.d.). Spotify Web API Documentation. https://developer.spotify.com/documentation/web-api\nMetacritic. (n.d.). Taylor Swift. https://www.metacritic.com/person/taylor-swift/\nThompson, W. J. (2026). taylor: Lyrics and Song Data for Taylor Swift’s Discography (Version 4.0.0). https://taylor.wjakethompson.com/\nForbes. “Taylor Swift.” https://www.forbes.com/profile/taylor-swift/"
+  },
+  {
+    "objectID": "friends.html#introduction",
+    "href": "friends.html#introduction",
+    "title": "Friends: Dialogue and Episode Ratings",
+    "section": "",
+    "text": "Friends is a sitcom that follows six main characters and their lives: Rachel, Monica, Phoebe, Joey, Chandler, and Ross. Throughout the show, other characters also appear and contribute to the episodes.\nI wanted to explore whether the amount of dialogue different characters have in an episode is related to that episode’s IMDb rating. I looked at the six main characters individually and also compared dialogue from other characters with episode ratings.\nMy main questions are:\n\nDo episodes where the six main characters speak more tend to receive higher IMDb ratings?\nIs the amount of dialogue from other characters related to IMDb episode ratings?"
+  },
+  {
+    "objectID": "friends.html#loading-the-data",
+    "href": "friends.html#loading-the-data",
+    "title": "Friends: Dialogue and Episode Ratings",
+    "section": "Loading the Data",
+    "text": "Loading the Data\nThe data comes from TidyTuesday’s Friends dataset. It includes dialogue from the show’s transcripts and information about each episode.\n\n\nShow code\nlibrary(tidyverse)\nlibrary(ggplot2)\n\n\n\n\nShow code\nfriends &lt;- readr::read_csv(\"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2020/2020-09-08/friends.csv\")\nfriends_info &lt;- readr::read_csv(\"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2020/2020-09-08/friends_info.csv\")\n\n\nThe transcript data has information about who is speaking and what they say. The episode data includes the IMDb ratings."
+  },
+  {
+    "objectID": "friends.html#exploring-the-data",
+    "href": "friends.html#exploring-the-data",
+    "title": "Friends: Dialogue and Episode Ratings",
+    "section": "Exploring the Data",
+    "text": "Exploring the Data\nBefore comparing dialogue and ratings, I wanted to see which characters have the most dialogue throughout the show.\n\n\nShow code\nfriends |&gt;\n  filter(!is.na(speaker), speaker != \"Scene Directions\") |&gt;\n  count(speaker, sort = TRUE) |&gt;\n  head(n = 10)\n\n\n# A tibble: 10 × 2\n   speaker                    n\n   &lt;chr&gt;                  &lt;int&gt;\n 1 Rachel Green            9312\n 2 Ross Geller             9157\n 3 Chandler Bing           8465\n 4 Monica Geller           8441\n 5 Joey Tribbiani          8171\n 6 Phoebe Buffay           7501\n 7 #ALL#                    347\n 8 Mike Hannigan            330\n 9 Richard Burke            281\n10 Janice Litman Goralnik   216\n\n\nThis table shows the ten speakers with the most transcript entries. The six main characters are important to the analysis, but other characters also contribute dialogue throughout the show."
+  },
+  {
+    "objectID": "friends.html#dialogue-from-the-six-main-characters",
+    "href": "friends.html#dialogue-from-the-six-main-characters",
+    "title": "Friends: Dialogue and Episode Ratings",
+    "section": "Dialogue from the Six Main Characters",
+    "text": "Dialogue from the Six Main Characters\nI first looked at the six main characters separately to see whether the number of transcript entries for each character is related to episode ratings.\n\n\nShow code\nmain_cast &lt;- c(\n  \"Monica Geller\",\n  \"Rachel Green\",\n  \"Phoebe Buffay\",\n  \"Chandler Bing\",\n  \"Joey Tribbiani\",\n  \"Ross Geller\"\n)\n\n\n\n\nShow code\nmain_dialogue &lt;- friends |&gt;\n  filter(speaker %in% main_cast) |&gt;\n  count(season, episode, speaker, name = \"n_lines\") |&gt;\n  left_join(friends_info, by = c(\"season\", \"episode\")) |&gt;\n  filter(!is.na(imdb_rating))\n\n\n\n\nShow code\nggplot(main_dialogue, aes(x = n_lines, y = imdb_rating)) +\n  geom_point(alpha = 0.4) +\n  geom_smooth(method = \"lm\", se = FALSE) +\n  facet_wrap(~speaker) +\n  labs(\n    title = \"Main Character Dialogue and Episode Ratings\",\n    x = \"Number of Transcript Entries\",\n    y = \"IMDb Rating\",\n    caption = \"Source: TidyTuesday, September 8, 2020.\"\n  )\n\n\n\n\n\n\n\n\n\nThis graph compares how much dialogue each of the six main characters has in an episode with that episode’s IMDb rating. Each point represents one episode.\nAll six characters have positive correlations with episode ratings, but the trend lines are nearly flat. Ross has the strongest positive relationship, while Chandler has the weakest. This suggests that the amount of dialogue from one character alone does not explain much of the difference in episode ratings."
+  },
+  {
+    "objectID": "friends.html#dialogue-from-other-characters",
+    "href": "friends.html#dialogue-from-other-characters",
+    "title": "Friends: Dialogue and Episode Ratings",
+    "section": "Dialogue from Other Characters",
+    "text": "Dialogue from Other Characters\nI also wanted to explore whether dialogue from characters outside the main six is related to episode ratings. Since other characters appear throughout the show, I wanted to see whether their dialogue has a noticeable relationship with how viewers rate each episode.\n\n\nShow code\nepisode_dialogue &lt;- friends |&gt;\n  filter(!is.na(speaker), speaker != \"Scene Directions\") |&gt;\n  group_by(season, episode) |&gt;\n  summarize(\n    total_dialogue = n(),\n    main_dialogue = sum(speaker %in% main_cast),\n    other_dialogue = sum(!(speaker %in% main_cast))\n  ) |&gt;\n  mutate(\n    other_percent = other_dialogue / total_dialogue * 100\n  ) |&gt;\n  left_join(friends_info, by = c(\"season\", \"episode\")) |&gt;\n  filter(!is.na(imdb_rating))\n\n\nI calculated the percentage of dialogue from other characters so that I could compare episodes with different amounts of dialogue overall.\n\n\nShow code\nggplot(episode_dialogue, aes(x = other_percent, y = imdb_rating)) +\n  geom_point(alpha = 0.5) +\n  geom_smooth(method = \"lm\", se = FALSE) +\n  labs(\n    title = \"Other Characters' Dialogue and Episode Ratings\",\n    x = \"Dialogue from Other Characters (%)\",\n    y = \"IMDb Rating\",\n    caption = \"Source: TidyTuesday, September 8, 2020. Original transcript data from the Emory NLP project.\"\n  )\n\n\n\n\n\n\n\n\n\nThis graph shows whether episodes with a higher percentage of dialogue from other characters tend to receive higher or lower IMDb ratings. The trend line helps show the overall relationship between these two variables."
+  },
+  {
+    "objectID": "friends.html#what-i-found",
+    "href": "friends.html#what-i-found",
+    "title": "Friends: Dialogue and Episode Ratings",
+    "section": "What I Found",
+    "text": "What I Found\nOverall, this project helped me explore how dialogue is distributed throughout Friends and whether it is related to episode ratings. The first graph shows that all six main characters have a weak positive relationship between the number of transcript entries and IMDb ratings. The second graph shows a slight negative relationship between the percentage of dialogue from other characters and episode ratings. These results suggest that episodes with more dialogue from the main characters may have slightly higher ratings, while episodes with more dialogue from other characters may have slightly lower ratings. However, both relationships are weak, meaning dialogue does not have a strong influence on episode ratings. Other factors, such as the storyline, humor, and characters appearing in each episode, may also affect how viewers rate an episode."
+  },
+  {
+    "objectID": "friends.html#data-sources",
+    "href": "friends.html#data-sources",
+    "title": "Friends: Dialogue and Episode Ratings",
+    "section": "Data Sources",
+    "text": "Data Sources\n\nMock, B. (2020, September 8). Friends. TidyTuesday. The R for Data Science community. https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-09-08\nHvitfeldt, E. (2020). friends: The Entire Transcript from Friends in Tidy Format [R package]. GitHub. https://github.com/EmilHvitfeldt/friends\nEmory University NLP Research Group. (2015–2020). Character Mining: Mining Individual Characters in Multiparty Dialogue. Emory University. https://github.com/emorynlp/character-mining\nThe Emory NLP project identifies the original transcript sources as Lives in a Box (http://www.livesinabox.com/friends/) and Friends Wiki (https://friends.fandom.com/wiki/Friends_Wiki).\nIMDb. (n.d.). Friends (TV Series 1994–2004). IMDb. https://www.imdb.com/title/tt0108778/\nWikipedia contributors. (n.d.). Friends. Wikipedia. https://en.wikipedia.org/wiki/Friends"
   }
 ]

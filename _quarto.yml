@@ -12,7 +12,7 @@ website:
         menu:
           - text: Album Length vs Ratings
             href: taylorswift.qmd
-          - text: Friends
+          - text: Friends Dialogue & Ratings
             href: friends.qmd
           - text: Dickinson Poems
             href: dickinsonpoems.qmd
