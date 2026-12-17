@@ -204,14 +204,14 @@ The data for this project comes from TidyTuesday's October 17, 2023 Taylor Swift
 
 The song dataset includes information about Taylor Swift's songs, albums, and audio characteristics. The original data includes information from Genius and Spotify. The album dataset also includes album ratings.
 
-**TidyTuesday dataset:**
 Thompson, W. J. (2023, October 17). *Taylor Swift* TidyTuesday. https://github.com/rfordatascience/tidytuesday/tree/main/data/2023/2023-10-17
 
-**Original data sources:**
-
 Genius. (n.d.). *Genius Song Lyrics and Song Data*. https://genius.com/
+
 Spotify. (n.d.). *Spotify Web API Documentation*. https://developer.spotify.com/documentation/web-api
+
 Metacritic. (n.d.). *Taylor Swift*. https://www.metacritic.com/person/taylor-swift/
 
-**R package:**
 Thompson, W. J. (2026). *taylor: Lyrics and Song Data for Taylor Swift's Discography* (Version 4.0.0). https://taylor.wjakethompson.com/
+
+Forbes. “Taylor Swift.” https://www.forbes.com/profile/taylor-swift/
