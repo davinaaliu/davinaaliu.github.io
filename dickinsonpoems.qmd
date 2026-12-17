@@ -1,18 +1,38 @@
 ---
-title: "Dickinson Poems"
-description: |
-  Analysis of Dickison Poems data from TidyTuesday
-author: Davina Liu
-date: October 11, 2026
+title: "Emily Dickinson's Use of Punctuation"
+description: "An analysis of punctuation patterns across Emily Dickinson's three published poetry collections using R."
+author: "Davina Liu"
+date: December 16, 2026
 format:
   html:
+    toc: true
     code-fold: true
     code-summary: "Show code"
     code-tools: true
-execute: 
+execute:
   message: false
   warning: false
 ---
+
+## Introduction
+
+Emily Dickinson is known for her distinctive writing style, especially her use of dashes. Unlike many other writers, Dickinson frequently used dashes in her poems instead of traditional punctuation. These dashes can create pauses, interruptions, or breaks in a sentence.
+
+This project looks at punctuation patterns in Dickinson's first three published poetry collections. The collections were published after her death: the First Series in 1890, the Second Series in 1891, and the Third Series in 1896. The first two were edited by Mabel Loomis Todd and Thomas Wentworth Higginson, while Todd edited the third.
+
+I wanted to explore whether punctuation patterns differed across the three collections and whether dashes appeared more frequently than other punctuation marks.
+
+My research question is:
+
+**How does punctuation use differ across Emily Dickinson's three published poetry collections, and what can these patterns tell us about her writing?**
+
+## Data and Preparation
+
+The data comes from the `DickinsonPoems` R package, which contains text versions of Dickinson's poems from Project Gutenberg.
+
+I used the text files for the three collections. Each file contains multiple lines of text. I combined the files into one dataset and kept track of which collection each line came from.
+
+I also removed lines that did not contain any letters. This helps focus the analysis on lines containing text rather than completely blank lines or lines made up only of punctuation.
 
 ```{r}
 library(tidyverse)
@@ -25,6 +45,7 @@ all_files <- c()
 
 for (name in files) {
   lines <- readLines(paste(folder, name, sep = "/"))
+
   all_lines <- c(all_lines, lines)
   all_files <- c(all_files, rep(name, length(lines)))
 }
@@ -34,37 +55,179 @@ dickinson <- tibble(file = all_files, line = all_lines) |>
   mutate(series = str_extract(file, "(?<=gutenberg)[0-9]"))
 ```
 
+The `readLines()` function reads each text file one line at a time. The `rep()` function repeats the file name so that every line can be connected to its original collection.
+
+I used `str_extract()` to identify the series number from each file name. The expression `(?<=gutenberg)[0-9]` looks for a number immediately after the word "gutenberg."
+
+### Exploring the Data
+
+Before looking at punctuation, I wanted to see how many lines were included from each collection. This gives some context for the comparisons because the three collections may contain different amounts of text.
+
+```{r}
+series_summary <- dickinson |>
+  group_by(series) |>
+  summarize(total_lines = n())
+
+series_summary
+```
+
+This table shows the number of text lines included from each series. Since the collections are not necessarily the same length, I use punctuation counts per 100 lines in the following analyses instead of comparing only total counts.
+
+## Comparing Dash Use Across the Three Series
+
+Dashes are one of the most recognizable parts of Dickinson's writing style. I wanted to see whether their frequency differed across the three collections.
+
+For this analysis, I counted two types of dash punctuation: two consecutive hyphens (`--`) and an em dash (`—`). The expression `--|—` looks for either pattern. A single hyphen (`-`) is not included.
+
+I divided the total number of dashes by the number of lines and multiplied by 100. This gives the number of dashes per 100 lines and makes it easier to compare collections of different lengths.
+
 ```{r}
 dash_counts <- dickinson |>
   group_by(series) |>
-  summarize(total_dashes = sum(str_count(line, "--|—")),
-            total_lines = n()) |>
+  summarize(
+    total_dashes = sum(str_count(line, "--|—")),
+    total_lines = n()
+  ) |>
   mutate(dashes_per_100 = total_dashes / total_lines * 100)
+
+dash_counts
+```
+
+The graph below compares the number of dashes per 100 lines in each series.
+
+```{r}
+#| label: fig-dash-series
+#| fig-alt: "Bar chart comparing dash frequency per 100 lines across Series 1, Series 2, and Series 3."
 
 ggplot(dash_counts, aes(x = series, y = dashes_per_100)) +
   geom_col(fill = "steelblue") +
-  labs(title = "Dash Use in Dickinson's Poems by Series",
-       x = "Series", y = "Dashes per 100 lines")
+  labs(
+    title = "Dash Use Across Dickinson's Three Series",
+    x = "Poetry Series",
+    y = "Dashes per 100 Lines"
+  )
 ```
+
+The graph shows how frequently dashes appear in each collection after accounting for the number of lines. In my original analysis, the rate increased across the three series, from approximately 3.7 dashes per 100 lines in Series 1 to 4.3 in Series 2 and 5.9 in Series 3.
+
+This suggests that the printed versions of the later collections contain more dashes relative to their length. However, this does not necessarily mean Dickinson herself increased her use of dashes over time. The collections were edited after her death, and the editors changed some of her original punctuation.
+
+## Comparing Different Punctuation Marks
+
+Although dashes are an important part of Dickinson's writing, I also wanted to see how frequently she used other punctuation marks.
+
+For this analysis, I compared dashes, commas, periods, semicolons, question marks, and exclamation marks. I counted each punctuation mark across the three series and calculated its frequency per 100 lines.
+
+This comparison helps put dash use into context. Instead of looking at dashes by themselves, I can see how common they were compared with other types of punctuation.
+
+```{r}
+punctuation_counts <- dickinson |>
+  group_by(series) |>
+  summarize(
+    Dashes = sum(str_count(line, "--|—")),
+    Commas = sum(str_count(line, ",")),
+    Periods = sum(str_count(line, "\\.")),
+    Semicolons = sum(str_count(line, ";")),
+    Questions = sum(str_count(line, "\\?")),
+    Exclamations = sum(str_count(line, "!")),
+    total_lines = n()
+  ) |>
+  pivot_longer(
+    cols = c(Dashes, Commas, Periods, Semicolons, Questions, Exclamations),
+    names_to = "punctuation",
+    values_to = "total"
+  ) |>
+  mutate(per_100_lines = total / total_lines * 100)
+
+punctuation_counts
+```
+
+The next graph compares the frequency of each punctuation mark across the three series. Using the same measurement of punctuation per 100 lines makes the collections easier to compare.
+
+```{r}
+#| label: fig-punctuation-comparison
+#| fig-alt: "Grouped bar chart comparing the frequency of dashes, commas, periods, semicolons, question marks, and exclamation marks across the three series."
+
+ggplot(punctuation_counts,
+       aes(x = punctuation, y = per_100_lines, fill = series)) +
+  geom_col(position = "dodge") +
+  labs(
+    title = "Comparing Punctuation Across the Three Series",
+    x = "Punctuation Mark",
+    y = "Occurrences per 100 Lines",
+    fill = "Series"
+  )
+```
+
+This graph provides a broader look at Dickinson's punctuation habits. It allows us to compare how frequently she used dashes with more traditional punctuation marks.
+
+The comparison is useful because it shows whether dashes were especially common or whether other punctuation marks appeared at similar rates. It also shows whether the differences between collections apply to punctuation in general or are more noticeable for certain marks.
+
+## Words at the Beginning of Lines Ending with Dashes
+
+After looking at how often Dickinson used dashes, I wanted to explore the words that appeared before them.
+
+I focused on words at the beginning of a line when that line ended with a dash. This is a narrower question than counting every word that appears before a dash anywhere in a line, but it makes the pattern easier to identify.
+
+I used a regular expression to find these words. The `^` symbol means the search starts at the beginning of a line. The `[A-Za-z]+` portion identifies a word made up of letters. The lookahead `(?=...)` checks that punctuation and a dash come immediately after the word without including the dash in the extracted result.
+
+I also removed some common pronouns so that the graph could focus more on other words.
 
 ```{r}
 before_dash <- dickinson |>
-  mutate(word = str_extract_all(str_to_lower(line), "[a-z]+(?=[,;:.!?]?\\s*(--|—))")) |>
+  mutate(
+    word = str_extract_all(
+      str_to_lower(line),
+      "^\\s*[A-Za-z]+(?=[,;:.!?]?\\s*(--|—))"
+    )
+  ) |>
   unnest(word) |>
+  filter(!word %in% c(
+    "i", "me", "my", "he", "she", "it", "we", "they",
+    "you", "his", "her", "our", "their", "your"
+  )) |>
   count(word, sort = TRUE) |>
-  slice_head(n = 10) |>
+  head(10) |>
   mutate(word = fct_reorder(word, n))
+
+before_dash
+```
+
+The graph shows the ten most frequent words that match this pattern.
+
+```{r}
+#| label: fig-words-before-dash
+#| fig-alt: "Horizontal bar chart showing the ten most common words at the beginning of lines that end with a dash."
 
 ggplot(before_dash, aes(x = n, y = word)) +
   geom_col(fill = "darkred") +
-  labs(title = "Top 10 Words Right Before a Dash",
-       x = "Number of times", y = "Word")
+  labs(
+    title = "Common Words at the Beginning of Lines Ending with Dashes",
+    x = "Number of Times",
+    y = "Word"
+  )
 ```
 
-The first plot shows how many dashes Dickinson used per 100 lines in each series. It goes up every time: about 3.7 in Series 1, 4.3 in Series 2, and 5.9 in Series 3. The preface says she used dashes instead of most other punctuation, so this makes sense.
+This analysis gives another way to look at Dickinson's writing style beyond just counting punctuation. Looking at the words themselves can help identify repeated language patterns.
 
-In the second plot, "me" and "away" come right before a dash the most (5 times each), then "it" and "him" (4 times). A lot of these are short pronouns, so her dashes seem to land at the end of short phrases. Words like "away," "sea," "heaven," and "abroad" also fit the themes of distance and death from the preface.
+However, this graph only includes words at the beginning of lines that end with a dash. It does not represent every word that appears before a dash in her poems. Removing pronouns also means that the graph focuses on a smaller selection of words rather than all of the language in the collections.
 
-**Data source:** [DickinsonPoems R package (Amherst-Statistics)](https://github.com/Amherst-Statistics/DickinsonPoems)
+## Conclusion
 
-**Original source:** Dickinson E. *Poems by Emily Dickinson, Series One, Two, and Three.* Edited by Todd ML and Higginson TW. Project Gutenberg, <https://www.gutenberg.org>.
+This project explored punctuation patterns across Emily Dickinson's three published poetry collections. I first compared dash frequency across the collections, then expanded the analysis to include commas, periods, semicolons, question marks, and exclamation marks. Finally, I looked at some of the words that appeared at the beginning of lines ending with dashes.
+
+The dash analysis showed an increase in the number of dashes per 100 lines across the three printed collections. Comparing dashes with other punctuation marks gives more context for understanding this pattern. The word analysis also provides a closer look at the language surrounding some of Dickinson's dashes.
+
+One important limitation is that these are published editions rather than Dickinson's original handwritten manuscripts. Her editors changed some punctuation when preparing the poems for publication. Because of this, the results describe the punctuation in the versions included in the Project Gutenberg texts, not necessarily every punctuation choice Dickinson originally made.
+
+Overall, this project showed how text data can be cleaned and analyzed to investigate patterns in literature. It also demonstrates how data analysis can be used to explore questions that are not limited to numerical datasets.
+
+## Sources
+
+Amherst Statistics. (n.d.). *DickinsonPoems: Easy access to Emily Dickinson poems (from Project Gutenberg)* [R package]. GitHub. [https://github.com/Amherst-Statistics/DickinsonPoems](https://github.com/Amherst-Statistics/DickinsonPoems)
+
+Dickinson, E. (1890). *Poems by Emily Dickinson: First Series*. Edited by Mabel Loomis Todd and Thomas Wentworth Higginson. Project Gutenberg. [https://www.gutenberg.org/ebooks/2678](https://www.gutenberg.org/ebooks/2678)
+
+Dickinson, E. (1891). *Poems by Emily Dickinson: Second Series*. Edited by Mabel Loomis Todd and Thomas Wentworth Higginson. Project Gutenberg. [https://www.gutenberg.org/ebooks/2679](https://www.gutenberg.org/ebooks/2679)
+
+Dickinson, E. (1896). *Poems by Emily Dickinson: Third Series*. Edited by Mabel Loomis Todd. Project Gutenberg. [https://www.gutenberg.org/ebooks/12242](https://www.gutenberg.org/ebooks/12242)
