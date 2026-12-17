@@ -1,0 +1,218 @@
+---
+title: "Broadway Musicals and Holiday Ticket Prices"
+author: "Davina Liu"
+date: "December 17, 2026"
+format:
+  html:
+    toc: true
+    code-fold: true
+    code-summary: "Show code"
+execute:
+  warning: false
+  message: false
+---
+
+## Introduction
+
+I want to investigate whether Broadway shows charged higher average ticket prices during holiday weeks in the 2018–2019 season. I plan to focus on Thanksgiving, Christmas, and New Year's because these are busy travel and vacation periods in New York City.
+
+I define the holiday weeks as the weeks ending November 25, December 23, December 30, 2018, and January 6, 2019. I compare these weeks with all other weeks in the season.
+
+I first explore the ticket prices in the dataset. Then, I will calculate the difference in average ticket price for each show between holiday and other weeks. Finally, I use a randomization simulation to explore whether the observed difference could be explained by chance.
+
+## The data
+
+Each row represents one show in one week. The variables I use are:
+
+- `show`: the name of the Broadway show.
+- `theatre`: the theatre where the show performed.
+- `week_ending`: the Sunday ending the reporting week.
+- `avg_ticket_price`: the average ticket price for that show during that week, in dollars.
+- `holiday`: a variable I created to identify holiday and other weeks.
+
+I want to use one Broadway season so that changes across different years do not affect the comparison.
+
+```{r}
+library(tidyverse)
+
+grosses <- read_csv(
+  "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2020/2020-04-28/grosses.csv",
+  guess_max = 40000
+)
+
+season <- grosses |>
+  filter(
+    week_ending >= as.Date("2018-06-03"),
+    week_ending <= as.Date("2019-06-02"),
+    !is.na(avg_ticket_price)
+  ) |>
+  mutate(
+    holiday = if_else(
+      week_ending %in% as.Date(c(
+        "2018-11-25",
+        "2018-12-23",
+        "2018-12-30",
+        "2019-01-06"
+      )),
+      "holiday",
+      "other"
+    )
+  )
+```
+
+I included four holiday weeks: Thanksgiving week, the two weeks ending December 23 and December 30, and the week ending January 6. Including the week after New Year's Eve allows me to consider the beginning of January as part of the holiday period.
+
+There are more observations in the other group because the holiday group only contains four weeks. I will account for differences between shows by comparing each show with itself instead of treating every show-week observation as independent.
+
+## Exploring the original data
+
+First, I compare the distribution of average ticket prices during holiday and other weeks.
+
+```{r}
+#| fig-alt: "Boxplots comparing average ticket prices in holiday and other weeks. Both groups show variation in ticket prices."
+
+ggplot(season, aes(x = holiday, y = avg_ticket_price, fill = holiday)) +
+  geom_boxplot(show.legend = FALSE) +
+  labs(
+    title = "Average Ticket Prices During Holiday and Other Weeks",
+    x = "Type of week",
+    y = "Average ticket price ($)",
+    caption = "Source: Playbill / The Broadway League via TidyTuesday"
+  )
+```
+
+The boxplot shows the distribution of ticket prices in both groups. There is variation in each group because some shows have higher ticket prices than others. However, this plot does not account for the fact that the same shows appear across multiple weeks.
+
+## Comparing prices within each show
+
+Instead of calculating one average for all holiday observations and one average for all other observations, I calculate the averages separately for each show.
+
+For each show, I subtract its average ticket price during other weeks from its average ticket price during holiday weeks. I then calculate the average of these differences across all shows.
+
+This gives each show equal weight in the comparison.
+
+```{r}
+show_data <- season |>
+  group_by(show, theatre) |>
+  filter(n_distinct(holiday) == 2) |>
+  ungroup()
+
+show_data |>
+  count(holiday)
+```
+
+```{r}
+show_means <- show_data |>
+  group_by(show, theatre, holiday) |>
+  summarize(mean_price = mean(avg_ticket_price)) |>
+  ungroup()
+
+show_differences <- show_means |>
+  pivot_wider(
+    names_from = holiday,
+    values_from = mean_price
+  ) |>
+  mutate(difference = holiday - other)
+
+show_summary <- show_differences |>
+  summarize(
+    number_of_shows = n(),
+    average_holiday_price = mean(holiday),
+    average_other_price = mean(other),
+    average_difference = mean(difference)
+  )
+
+show_summary
+```
+
+A positive average difference means that shows had higher average ticket prices during holiday weeks. A negative difference means that prices were lower during holiday weeks.
+
+## The simulation
+
+The observed difference describes the shows in this particular season. Since I have the recorded prices for the season, I can directly calculate whether the average holiday price was higher.
+
+I also use a randomization simulation to explore whether the observed difference could be explained by chance. The null hypothesis is that holiday status is not associated with ticket prices within each show. The alternative hypothesis is that holiday weeks are associated with higher ticket prices.
+
+For each simulation, I shuffle the holiday labels separately within each show. This keeps the number of holiday and other observations for each show the same. I then calculate the average difference again.
+
+```{r}
+set.seed(2026)
+
+shuffle_diff <- function(data) {
+
+  shuffled <- data |>
+    group_by(show, theatre) |>
+    mutate(holiday = sample(holiday))
+
+  shuffled_means <- shuffled |>
+    group_by(show, theatre, holiday) |>
+    summarize(mean_price = mean(avg_ticket_price))
+
+  shuffled_differences <- shuffled_means |>
+    pivot_wider(
+      names_from = holiday,
+      values_from = mean_price
+    ) |>
+    mutate(difference = holiday - other)
+
+  average_difference <- shuffled_differences |>
+    group_by(all_shows = 1) |>
+    summarize(mean_difference = mean(difference))
+
+  as.numeric(average_difference[1, 1])
+}
+
+null_diffs <- map_dbl(1:5000, ~ shuffle_diff(show_data))
+
+obs_diff <- as.numeric(show_summary[1, 4])
+
+p_value <- mean(null_diffs >= obs_diff)
+
+p_value
+```
+
+The p-value is the proportion of simulated differences that were as large as or larger than the observed difference. A smaller p-value would mean that the observed difference is less common under the randomization process.
+
+```{r}
+#| fig-alt: "Histogram showing the distribution of simulated average ticket price differences. A red vertical line marks the observed difference."
+
+ggplot(tibble(diff = null_diffs), aes(x = diff)) +
+  geom_histogram(
+    bins = 40,
+    fill = "grey70",
+    color = "white"
+  ) +
+  geom_vline(
+    xintercept = obs_diff,
+    color = "red",
+    linewidth = 1
+  ) +
+  labs(
+    title = "Simulated Differences in Average Ticket Prices",
+    subtitle = "Red line represents the observed average difference",
+    x = "Average holiday minus other price (dollars)",
+    y = "Number of simulations",
+    caption = "Holiday labels were shuffled within each show run."
+  )
+```
+
+The histogram shows the average differences produced by the 5,000 simulations. The red line represents the actual average difference from the data. I compare the position of this line with the simulated differences to see how unusual the observed result is under the randomization process.
+
+## Conclusion
+
+In this project, I compared average Broadway ticket prices during holiday and other weeks in the 2018–19 season. I included Thanksgiving, the weeks before and after Christmas, and the week after New Year's Eve.
+
+By calculating the average difference separately for each show, I accounted for the fact that different shows can have very different usual ticket prices. I then averaged these differences across shows.
+
+The average holiday ticket price was **$`r round(show_summary$average_holiday_price, 2)`**, compared with **$`r round(show_summary$average_other_price, 2)`** during other weeks. The average difference was **$`r round(obs_diff, 2)`**.
+
+The randomization simulation produced a p-value of **`r round(p_value, 3)`**. This describes how often a simulated average difference was at least as large as the observed difference when holiday labels were shuffled within each show.
+
+These results describe the recorded Broadway season. The simulation helps explore whether holiday status may be associated with higher ticket prices in the random process that produces show prices. Other factors, such as popularity, performers, and demand, can also influence ticket prices.
+
+## Sources
+
+Cookson, A. (2020). *Broadway grosses*. TidyTuesday, April 28, 2020. Data collected from Playbill and The Broadway League. [GitHub repository](https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-04-28).
+
+Playbill. (n.d.). *Broadway grosses*. [Playbill](https://www.playbill.com/grosses).
+
