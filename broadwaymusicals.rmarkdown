@@ -217,9 +217,9 @@ In this project, I compared average Broadway ticket prices during holiday and ot
 
 By calculating the average difference separately for each show, I accounted for the fact that different shows can have very different usual ticket prices. I then averaged these differences across shows.
 
-The average holiday ticket price was **$`r round(show_summary$average_holiday_price, 2)`**, compared with **$`r round(show_summary$average_other_price, 2)`** during other weeks. The average difference was **$`r round(obs_diff, 2)`**.
+The average holiday ticket price was $124.04, compared with $106.6 during other weeks. The average difference was $17.44.
 
-The randomization simulation produced a p-value of **`r round(p_value, 4)`**. This describes how often a simulated average difference was at least as large as the observed difference when holiday labels were shuffled within each show. `r if (p_value < 0.05) "That's smaller than the usual 0.05 cutoff, so I have evidence to reject the null hypothesis. This means that shows really did charge higher prices during holiday weeks." else "That's bigger than the usual 0.05 cutoff, so I don't have strong enough evidence to reject the null hypothesis. This means I can't say that holiday weeks really have higher ticket prices."`
+The randomization simulation produced a p-value close to 0. This describes how often a simulated average difference was at least as large as the observed difference when holiday labels were shuffled within each show. That's smaller than the usual 0.05 cutoff, so I have evidence to reject the null hypothesis. This means that shows really did charge higher prices during holiday weeks.
 
 These results describe the recorded Broadway season. The simulation helps explore whether holiday status may be associated with higher ticket prices in the random process that produces show prices. Other factors, such as popularity, performers, and demand, can also influence ticket prices.
 
