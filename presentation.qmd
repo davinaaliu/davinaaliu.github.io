@@ -15,15 +15,3 @@ execute:
   warning: false
   message: false
 ---
-
-## Before Photos
-
-:::: {.columns}
-::: {.column width="50%"}
-![](photo1.png){width="200%"}
-:::
-::: {.column width="50%"}
-![](photo2.png){width="200%"}
-:::
-::::
-

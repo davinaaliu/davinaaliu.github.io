@@ -10,7 +10,7 @@ website:
         text: Home
       - text: Data Viz
         menu:
-          - text: Taylor Swift
+          - text: Album Length vs Ratings
             href: taylorswift.qmd
           - text: Friends
             href: friends.qmd

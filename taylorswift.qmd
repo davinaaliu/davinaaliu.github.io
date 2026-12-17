@@ -1,9 +1,9 @@
 ---
-title: "Taylor Swift"
+title: "Do Longer Taylor Swift Albums Receive Higher Ratings?"
 description: |
-  Analysis of Taylor Swift data from TidyTuesday
+  An analysis of Taylor Swift's album lengths, song durations, and user ratings from TidyTuesday data. 
 author: Davina Liu
-date: September 28, 2026
+date: December 16, 2026
 format:
   html:
     code-fold: true
@@ -14,40 +14,205 @@ execute:
   warning: false
 ---
 
+## Introduction 
+
+I'm sure many of us know the musician Taylor Swift. She's the first musician to become a billionare from her music alone (Forbes 2026). Taylor Swift has released multiple albums throughout her career, with each album having a different number of songs and overall listening length. Some albums have fewer tracks, while others contain more than twenty songs.
+
+One question I'm interested in is: **Do longer Taylor Swift albums receive higher ratings from listeners?**
+
+I will explore whether the number of songs on an album is related to user score. I also will explore how song durations differ across albums. I used data from TidyTuesday's October 17, 2023 Taylor Swift dataset. The analysis focuses on two main variables: the number of songs on each album and its user score.
+
+## Loading the Data
+
+I've loaded the tidyverse package, which includes the functions I need to clean, organize, and visualize the data.
+
 ```{r}
 library(tidyverse)
+library(ggplot2)
 ```
+
+I'm going to use two datasets. The first contains information about individual songs, and the second contains information about Taylor Swift's albums and their ratings.
 
 ```{r}
 taylor_album_songs <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2023/2023-10-17/taylor_album_songs.csv')
-taylor_all_songs <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2023/2023-10-17/taylor_all_songs.csv')
 taylor_albums <- readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2023/2023-10-17/taylor_albums.csv')
 ```
 
+## Exploring the Data
+
+Before comparing album lengths and ratings, I first looked at the song dataset to understand how much information it contains.
+
 ```{r}
-taylor_all_songs |>
-    filter(!is.na(album_name), !is.na(duration_ms)) |>
-    mutate(minutes = duration_ms / 60000) |>
-    ggplot(aes(x = minutes, y = album_name)) +
-    geom_boxplot() +
-    labs(
-    y = "Song length (minutes)",
-    title = "Taylor Swift song length by album",
-    caption = "Source: TidyTuesday 2023-10-17 (taylor R package)"
+taylor_album_songs |>
+  summarize(
+    total_songs = n(),
+    missing_albums = sum(is.na(album_name)),
+    missing_durations = sum(is.na(duration_ms))
   )
 ```
 
+The dataset contains information about individual songs, including their album names and durations. I shall use these variables to calculate the number of songs on each album and compare their lengths.
+
+## Number of Songs per Album
+
+To see which albums have the most songs, I group the dataset by album name and count the number of songs in each group.
+
 ```{r}
-taylor_all_songs |>
-  drop_na(album_name, duration_ms) |>
-  mutate(minutes = duration_ms / 60000) |>
+album_lengths <- taylor_album_songs |>
+  filter(!is.na(album_name)) |>
   group_by(album_name) |>
-  summarize(median_min = median(minutes), n_songs = n()) |>
+  summarize(
+    total_songs = n()
+  )
+
+album_lengths
+```
+
+Here's a bar graph to compare the number of songs across albums.
+
+```{r}
+#| fig-alt: "Bar graph comparing the number of songs included on each album."
+
+album_lengths |>
+  ggplot(aes(x = total_songs, y = album_name)) +
+  geom_col() +
+  labs(
+    title = "Number of Songs on Each Taylor Swift Album",
+    x = "Number of Songs",
+    y = "Album",
+    caption = "Source: TidyTuesday, October 17, 2023."
+  ) +
+  theme_minimal()
+```
+
+This graph shows that the number of songs varies across Taylor Swift's albums. Some albums have more tracks than others, which may influence their ratings. For example, the album "Red (Taylor's Version)" has the most songs, while "Taylor Swift" and "reputation" has the fewest.
+
+## Do Longer Albums Receive Higher Ratings?
+
+After counting the number of songs on each album, I combine this information with the album ratings from the second dataset.
+
+The function `inner_join()` allows me to connect the two datasets through their album names. I also choose to remove albums that do not have a rating available.
+
+```{r}
+album_ratings <- album_lengths |>
+  inner_join(taylor_albums, by = "album_name") |>
+  filter(!is.na(user_score))
+
+album_ratings
+```
+
+A scatterplot allows me to compare the number of songs on an album with its rating. Each point represents one album.
+
+```{r}
+#| fig-alt: "Relationship between the number of songs on an album and its rating."
+
+album_ratings |>
+  ggplot(aes(x = total_songs, y = user_score)) +
+  geom_point(size = 3) +
+  geom_smooth(method = "lm", se = FALSE) +
+  labs(
+    title = "Do Longer Taylor Swift Albums 
+Receive Higher Ratings?",
+    x = "Number of Songs on Album",
+    y = "Album Rating",
+    caption = "Sources: TidyTuesday, October 17, 2023."
+  ) +
+  theme_minimal()
+```
+
+The scatterplot helps show whether albums with more songs tend to receive higher or lower ratings. Each point represents an album, and the trend line shows the general relationship between the two variables.
+
+If the line slopes upward, this suggests that albums with more songs tend to have higher ratings. If it slopes downward, this suggests that albums with fewer songs tend to have higher ratings.
+
+## Calculating the Correlation
+
+To look at this relationship more closely, I calculate the correlation between the number of songs and the album rating.
+
+```{r}
+album_ratings |>
+  arrange(total_songs) |>
+  select(album_name, total_songs, user_score)
+```
+
+The correlation helps show whether there is a positive or negative relationship between the two variables.
+
+A value closer to 1 means there is a positive relationship, while a value closer to -1 means there is a negative relationship. A value closer to 0 means there is not much of a linear relationship.
+
+However, this does not mean that having more songs causes an album to receive a higher rating. Correlation does not imply causation. Other factors (such as the music itself, album's release, and personal preferences) can also affect how people rate an album.
+
+## Song Lengths by Album
+
+I also wanted to look at how the lengths of individual songs differ across Taylor Swift's albums.
+
+The song durations are originally measured in milliseconds, so I convert them into minutes to make the results easier to understand.
+
+```{r}
+taylor_songs_clean <- taylor_album_songs |>
+  filter(!is.na(album_name), !is.na(duration_ms)) |>
+  mutate(minutes = duration_ms / 60000)
+```
+
+I create a boxplot to compare the distribution of song lengths across albums.
+
+```{r}
+#| fig-alt: "Distribution of Taylor Swift song lengths across albums."
+
+taylor_songs_clean |>
+  ggplot(aes(x = minutes, y = album_name)) +
+  geom_boxplot() +
+  labs(
+    title = "Taylor Swift Song Lengths by Album",
+    x = "Song Length (minutes)",
+    y = "Album",
+    caption = "Source: TidyTuesday, October 17, 2023."
+  ) +
+  theme_minimal()
+```
+
+This boxplot shows how song lengths vary within each album. The line inside each box represents the median song length, while the points outside the whiskers show potential outliers.
+
+Some albums have songs that are generally longer than others, while other albums have a wider range of song durations.
+
+## Comparing Median Song Lengths
+
+To make the differences between albums easier to compare, I calculate the median song length for each album.
+
+```{r}
+taylor_songs_clean |>
+  group_by(album_name) |>
+  summarize(
+    median_min = median(minutes),
+    n_songs = n()
+  ) |>
   arrange(median_min)
 ```
 
-This boxplot shows the distribution of Taylor Swift's song lengths in minutes for each album. Speak Now has the longest median song length of 4.43 minutes, while Taylor Swift Holiday Collection has the shortest median song lengh of 3.27. The biggest outlier is on Red (Taylor's Version), at just over 10 minutes, which is the 10-minute version of "All Too Well.
+The median represents the middle song length when all the songs are arranged from shortest to longest. This helps me compare the typical song length across albums without having unusually long songs affect the results as much.
 
-**Data source:** [TidyTuesday 2023-10-17: Taylor Swift songs](https://github.com/rfordatascience/tidytuesday/tree/main/data/2023/2023-10-17)
+## Conclusion
 
-**Original source:** Thompson W (2026). *taylor: Lyrics and Song Data for Taylor Swift's Discography.* R package version 4.0.0, <https://taylor.wjakethompson.com>.
+In this analysis, I wanted to see whether albums with more songs receive higher ratings. I counted the number of songs on each album and compared those numbers to the album ratings using a scatterplot and correlation.
+
+The scatterplot helps show whether there is a relationship between album length and ratings. However, having more songs does not necessarily mean that an album will receive a higher rating. Other factors, such as the music itself, the album's release, and personal preferences, can also affect how people rate an album.
+
+I also looked at individual song lengths using a boxplot. This helped me compare how song durations vary across Taylor Swift's albums.
+
+Overall, the scatterplot shows that albums with more songs tend to receive slightly higher ratings. The trend line goes upward, which suggests a positive relationship between the number of songs and album ratings. However, this relationship is not very strong because some albums with fewer songs also received high ratings. This shows that having more songs might be related to a higher album rating, but it does not guarantee one.
+
+## Data Sources
+
+The data for this project comes from TidyTuesday's October 17, 2023 Taylor Swift dataset. The datasets were curated by W. Jake Thompson using information from the `taylor` R package.
+
+The song dataset includes information about Taylor Swift's songs, albums, and audio characteristics. The original data includes information from Genius and Spotify. The album dataset also includes album ratings.
+
+**TidyTuesday dataset:**
+Thompson, W. J. (2023, October 17). *Taylor Swift* TidyTuesday. https://github.com/rfordatascience/tidytuesday/tree/main/data/2023/2023-10-17
+
+**Original data sources:**
+
+Genius. (n.d.). *Genius Song Lyrics and Song Data*. https://genius.com/
+Spotify. (n.d.). *Spotify Web API Documentation*. https://developer.spotify.com/documentation/web-api
+Metacritic. (n.d.). *Taylor Swift*. https://www.metacritic.com/person/taylor-swift/
+
+**R package:**
+Thompson, W. J. (2026). *taylor: Lyrics and Song Data for Taylor Swift's Discography* (Version 4.0.0). https://taylor.wjakethompson.com/
