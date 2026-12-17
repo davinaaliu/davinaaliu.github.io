@@ -214,13 +214,11 @@ However, this graph only includes words at the beginning of lines that end with 
 
 ## Conclusion
 
-This project explored punctuation patterns across Emily Dickinson's three published poetry collections. I first compared dash frequency across the collections, then expanded the analysis to include commas, periods, semicolons, question marks, and exclamation marks. Finally, I looked at some of the words that appeared at the beginning of lines ending with dashes.
+This project explored punctuation patterns across Emily Dickinson's three published poetry collections. The graphs showed that commas were the most frequently used punctuation mark, followed by periods. Although dashes were less common, their frequency increased from approximately 3.7 per 100 lines in Series 1 to 5.9 in Series 3. Other punctuation marks, such as semicolons and exclamation marks, did not follow the same pattern across the collections.
 
-The dash analysis showed an increase in the number of dashes per 100 lines across the three printed collections. Comparing dashes with other punctuation marks gives more context for understanding this pattern. The word analysis also provides a closer look at the language surrounding some of Dickinson's dashes.
+The final graph looked at words appearing at the beginning of lines ending with dashes. "There" appeared most frequently, while the other words in the top ten appeared less often. This suggests that there was no single word that consistently appeared in this position.
 
-One important limitation is that these are published editions rather than Dickinson's original handwritten manuscripts. Her editors changed some punctuation when preparing the poems for publication. Because of this, the results describe the punctuation in the versions included in the Project Gutenberg texts, not necessarily every punctuation choice Dickinson originally made.
-
-Overall, this project showed how text data can be cleaned and analyzed to investigate patterns in literature. It also demonstrates how data analysis can be used to explore questions that are not limited to numerical datasets.
+Overall, the results show that Dickinson's punctuation patterns varied across the three published collections. However, because the poems were edited after her death, the punctuation in these texts may not perfectly represent her original writing.
 
 ## Sources
 
