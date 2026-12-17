@@ -7,9 +7,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Davina Liu">
-<meta name="dcterms.date" content="2026-12-16">
+<meta name="dcterms.date" content="2026-12-17">
 
-<title>Broadway Musicals – Davina Liu</title>
+<title>Broadway Musicals and Holiday Ticket Prices – Davina Liu</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -188,12 +188,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#what-i-plan-to-do" id="toc-what-i-plan-to-do" class="nav-link active" data-scroll-target="#what-i-plan-to-do">What I plan to do</a></li>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction">Introduction</a></li>
   <li><a href="#the-data" id="toc-the-data" class="nav-link" data-scroll-target="#the-data">The data</a></li>
-  <li><a href="#looking-at-the-original-data" id="toc-looking-at-the-original-data" class="nav-link" data-scroll-target="#looking-at-the-original-data">Looking at the original data</a></li>
+  <li><a href="#exploring-the-original-data" id="toc-exploring-the-original-data" class="nav-link" data-scroll-target="#exploring-the-original-data">Exploring the original data</a></li>
+  <li><a href="#comparing-prices-within-each-show" id="toc-comparing-prices-within-each-show" class="nav-link" data-scroll-target="#comparing-prices-within-each-show">Comparing prices within each show</a></li>
   <li><a href="#the-simulation" id="toc-the-simulation" class="nav-link" data-scroll-target="#the-simulation">The simulation</a></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
-  <li><a href="#what-i-did" id="toc-what-i-did" class="nav-link" data-scroll-target="#what-i-did">What I did</a></li>
+  <li><a href="#sources" id="toc-sources" class="nav-link" data-scroll-target="#sources">Sources</a></li>
   </ul>
 </nav>
     </div>
@@ -202,7 +203,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Broadway Musicals</h1>
+<h1 class="title">Broadway Musicals and Holiday Ticket Prices</h1>
 </div>
 
 
@@ -219,7 +220,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 16, 2026</p>
+      <p class="date">December 17, 2026</p>
     </div>
   </div>
   
@@ -231,28 +232,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="what-i-plan-to-do" class="level2">
-<h2 class="anchored" data-anchor-id="what-i-plan-to-do">What I plan to do</h2>
-<p>In this project I want to see if Broadway shows charge more for tickets during the holiday weeks. I’m looking at the 2018-19 season, and I’m calling the weeks ending December 23 and December 30 the “holiday weeks.” First I’ll find the difference in average ticket price between holiday weeks and all the other weeks. Then I’ll shuffle the week labels 5,000 times to see what differences look like when nothing is going on, and compare that to what I actually saw.</p>
+<section id="introduction" class="level2">
+<h2 class="anchored" data-anchor-id="introduction">Introduction</h2>
+<p>I want to investigate whether Broadway shows charged higher average ticket prices during holiday weeks in the 2018–2019 season. I plan to focus on Thanksgiving, Christmas, and New Year’s because these are busy travel and vacation periods in New York City.</p>
+<p>I define the holiday weeks as the weeks ending November 25, December 23, December 30, 2018, and January 6, 2019. I compare these weeks with all other weeks in the season.</p>
+<p>I first explore the ticket prices in the dataset. Then, I will calculate the difference in average ticket price for each show between holiday and other weeks. Finally, I use a randomization simulation to explore whether the observed difference could be explained by chance.</p>
+<p>My hypotheses are:</p>
+<ul>
+<li>Null hypothesis: Within a show, the average ticket price is the same in holiday weeks and other weeks.</li>
+<li>Alternative hypothesis: Within a show, the average ticket price is higher in holiday weeks than in other weeks.</li>
+</ul>
 </section>
 <section id="the-data" class="level2">
 <h2 class="anchored" data-anchor-id="the-data">The data</h2>
-<p>The data is from TidyTuesday (week 18 of 2020): <a href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-04-28" class="uri">https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-04-28</a>. It originally comes from Playbill (<a href="https://www.playbill.com/grosses" class="uri">https://www.playbill.com/grosses</a>), which posts weekly box office numbers for theatres in The Broadway League. Alex Cookson collected and cleaned it for TidyTuesday.</p>
-<p>Each row is one show in one week. These are the variables I use:</p>
+<p>Each row represents one show in one week. The variables I use are:</p>
 <ul>
-<li><code>week_ending</code>: the Sunday that ends the week</li>
-<li><code>avg_ticket_price</code>: the average price of the tickets sold that week (in dollars)</li>
-<li><code>holiday</code>: a variable I made. It says “Holiday” if the week ended on 2018-12-23 or 2018-12-30, and “Other” for every other week</li>
+<li><code>show</code>: the name of the Broadway show.</li>
+<li><code>theatre</code>: the theatre where the show performed.</li>
+<li><code>week_ending</code>: the Sunday ending the reporting week.</li>
+<li><code>avg_ticket_price</code>: the average ticket price for that show during that week, in dollars.</li>
+<li><code>holiday</code>: a variable I created to identify holiday and other weeks.</li>
 </ul>
-<p>I think this is interesting because the time between Christmas and New Year’s is really busy in New York, so theatres might raise prices. I only used one season so that inflation doesn’t mess up the comparison.</p>
-<p>My hypotheses are:</p>
-<ul>
-<li>Null hypothesis: The mean average ticket price is the same in holiday weeks and other weeks.</li>
-<li>Alternative hypothesis: The mean average ticket price is higher in holiday weeks.</li>
-</ul>
+<p>I want to use one Broadway season so that changes across different years do not affect the comparison.</p>
 <div class="cell">
 <details class="code-fold">
-<summary>Code</summary>
+<summary>Show code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>grosses <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(</span>
@@ -261,132 +265,230 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>season <span class="ot">&lt;-</span> grosses <span class="sc">|&gt;</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(week_ending <span class="sc">&gt;=</span> <span class="st">"2018-06-03"</span>, week_ending <span class="sc">&lt;=</span> <span class="st">"2019-06-02"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(avg_ticket_price)) <span class="sc">|&gt;</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">holiday =</span> <span class="fu">if_else</span>(week_ending <span class="sc">==</span> <span class="st">"2018-12-23"</span> <span class="sc">|</span> week_ending <span class="sc">==</span> <span class="st">"2018-12-30"</span>,</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>                           <span class="st">"Holiday"</span>, <span class="st">"Other"</span>))</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>season <span class="sc">|&gt;</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(holiday)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    week_ending <span class="sc">&gt;=</span> <span class="fu">as.Date</span>(<span class="st">"2018-06-03"</span>),</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    week_ending <span class="sc">&lt;=</span> <span class="fu">as.Date</span>(<span class="st">"2019-06-02"</span>),</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="sc">!</span><span class="fu">is.na</span>(avg_ticket_price)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">holiday =</span> <span class="fu">if_else</span>(</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>      week_ending <span class="sc">%in%</span> <span class="fu">as.Date</span>(<span class="fu">c</span>(</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>        <span class="st">"2018-11-25"</span>,</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>        <span class="st">"2018-12-23"</span>,</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>        <span class="st">"2018-12-30"</span>,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>        <span class="st">"2019-01-06"</span></span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>      )),</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>      <span class="st">"holiday"</span>,</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>      <span class="st">"other"</span></span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>I included four holiday weeks: Thanksgiving week, the two weeks ending December 23 and December 30, and the week ending January 6. Including the week after New Year’s Eve allows me to consider the beginning of January as part of the holiday period.</p>
+<p>There are more observations in the other group because the holiday group only contains four weeks. I will account for differences between shows by comparing each show with itself instead of treating every show-week observation as independent.</p>
+</section>
+<section id="exploring-the-original-data" class="level2">
+<h2 class="anchored" data-anchor-id="exploring-the-original-data">Exploring the original data</h2>
+<p>First, I compare the distribution of average ticket prices during holiday and other weeks.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(season, <span class="fu">aes</span>(<span class="at">x =</span> holiday, <span class="at">y =</span> avg_ticket_price, <span class="at">fill =</span> holiday)) <span class="sc">+</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Average Ticket Prices During Holiday and Other Weeks"</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Type of week"</span>,</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Average ticket price ($)"</span>,</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Source: Playbill / The Broadway League via TidyTuesday"</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="broadwaymusicals_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" alt="Boxplots comparing average ticket prices in holiday and other weeks. Both groups show variation in ticket prices." width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The boxplot shows the distribution of ticket prices in both groups. There is variation in each group because some shows have higher ticket prices than others. However, this plot does not account for the fact that the same shows appear across multiple weeks.</p>
+</section>
+<section id="comparing-prices-within-each-show" class="level2">
+<h2 class="anchored" data-anchor-id="comparing-prices-within-each-show">Comparing prices within each show</h2>
+<p>Instead of calculating one average for all holiday observations and one average for all other observations, I calculate the averages separately for each show.</p>
+<p>For each show, I subtract its average ticket price during other weeks from its average ticket price during holiday weeks. I then calculate the average of these differences across all shows.</p>
+<p>This gives each show equal weight in the comparison.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>show_data <span class="ot">&lt;-</span> season <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(show, theatre) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">n_distinct</span>(holiday) <span class="sc">==</span> <span class="dv">2</span>) <span class="sc">|&gt;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>show_data <span class="sc">|&gt;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(holiday)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 2 × 2
   holiday     n
   &lt;chr&gt;   &lt;int&gt;
-1 Holiday    78
-2 Other    1697</code></pre>
+1 holiday   150
+2 other    1292</code></pre>
 </div>
 </div>
-<p>This table shows how many show-weeks are in each group. There are way more “Other” show-weeks than “Holiday” ones because only two weeks count as holiday weeks.</p>
-</section>
-<section id="looking-at-the-original-data" class="level2">
-<h2 class="anchored" data-anchor-id="looking-at-the-original-data">Looking at the original data</h2>
 <div class="cell">
 <details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(season, <span class="fu">aes</span>(<span class="at">x =</span> holiday, <span class="at">y =</span> avg_ticket_price, <span class="at">fill =</span> holiday)) <span class="sc">+</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Average Ticket Price in Holiday Weeks vs. Other Weeks"</span>,</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Broadway 2018-19 season, each observation is one show in one week"</span>,</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Type of week"</span>,</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Average ticket price (dollars)"</span>,</span>
-<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Source: Playbill / The Broadway League via TidyTuesday"</span></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="broadwaymusicals_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>This boxplot compares ticket prices in the holiday weeks to the other weeks. I can look at the middle line of each box to see if holiday prices are higher. There’s also a lot of spread in both groups, because some shows are much more expensive than others. So I can’t tell from the plot alone if the difference is real, which is why I need the simulation.</p>
-<p>Here is the actual difference in the average prices:</p>
-<div class="cell">
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>group_means <span class="ot">&lt;-</span> season <span class="sc">|&gt;</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(holiday) <span class="sc">|&gt;</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">mean_price =</span> <span class="fu">mean</span>(avg_ticket_price)) <span class="sc">|&gt;</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>(mean_price)</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>group_means</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>show_means <span class="ot">&lt;-</span> show_data <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(show, theatre, holiday) <span class="sc">|&gt;</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">mean_price =</span> <span class="fu">mean</span>(avg_ticket_price)) <span class="sc">|&gt;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>show_differences <span class="ot">&lt;-</span> show_means <span class="sc">|&gt;</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_wider</span>(</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_from =</span> holiday,</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_from =</span> mean_price</span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">difference =</span> holiday <span class="sc">-</span> other)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>show_summary <span class="ot">&lt;-</span> show_differences <span class="sc">|&gt;</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">number_of_shows =</span> <span class="fu">n</span>(),</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">average_holiday_price =</span> <span class="fu">mean</span>(holiday),</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">average_other_price =</span> <span class="fu">mean</span>(other),</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">average_difference =</span> <span class="fu">mean</span>(difference)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>show_summary</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 130.6523 119.4776</code></pre>
-</div>
-<details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>obs_diff <span class="ot">&lt;-</span> group_means[<span class="dv">1</span>] <span class="sc">-</span> group_means[<span class="dv">2</span>]</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>obs_diff</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</details>
-<div class="cell-output cell-output-stdout">
-<pre><code>[1] 11.17466</code></pre>
+<pre><code># A tibble: 1 × 4
+  number_of_shows average_holiday_price average_other_price average_difference
+            &lt;int&gt;                 &lt;dbl&gt;               &lt;dbl&gt;              &lt;dbl&gt;
+1              40                  124.                107.               17.4</code></pre>
 </div>
 </div>
-<p>R lists the groups alphabetically, so Holiday comes first, which means this is holiday minus other. The average ticket price in holiday weeks was 11.17 dollars different from other weeks.</p>
+<p>A positive average difference means that shows had higher average ticket prices during holiday weeks. A negative difference means that prices were lower during holiday weeks.</p>
 </section>
 <section id="the-simulation" class="level2">
 <h2 class="anchored" data-anchor-id="the-simulation">The simulation</h2>
-<p>My function <code>shuffle_diff()</code> randomly mixes up the “Holiday” and “Other” labels, then finds the difference in average price between the two new groups. If nothing is going on, the labels don’t matter, so shuffling them shows what differences happen just by chance. One shuffle isn’t enough to tell, so I use <code>map_dbl()</code> to do it 5,000 times and save all the differences.</p>
+<p>The observed difference describes the shows in this particular season. Since I have the recorded prices for the season, I can directly calculate whether the average holiday price was higher.</p>
+<p>I also use a randomization simulation to explore whether the observed difference could be explained by chance. My function <code>perm_data()</code> randomly mixes up the “holiday” and “other” labels separately within each show, then finds the average difference again. This keeps the number of holiday and other weeks for each show the same. If nothing is going on, the labels don’t matter, so shuffling them shows what differences happen just by chance.</p>
+<p>First, here is the observed difference:</p>
 <div class="cell">
 <details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>shuffle_diff <span class="ot">&lt;-</span> <span class="cf">function</span>(data) {</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  means <span class="ot">&lt;-</span> data <span class="sc">|&gt;</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">holiday =</span> <span class="fu">sample</span>(holiday)) <span class="sc">|&gt;</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(holiday) <span class="sc">|&gt;</span></span>
-<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(<span class="at">mean_price =</span> <span class="fu">mean</span>(avg_ticket_price)) <span class="sc">|&gt;</span></span>
-<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">pull</span>(mean_price)</span>
-<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>  means[<span class="dv">1</span>] <span class="sc">-</span> means[<span class="dv">2</span>]</span>
-<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>null_diffs <span class="ot">&lt;-</span> <span class="fu">map_dbl</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5000</span>, <span class="sc">~</span> <span class="fu">shuffle_diff</span>(season))</span>
-<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>p_value <span class="ot">&lt;-</span> <span class="fu">mean</span>(null_diffs <span class="sc">&gt;=</span> obs_diff)</span>
-<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>p_value</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2026</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>obs_diff <span class="ot">&lt;-</span> show_data <span class="sc">|&gt;</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(show, theatre) <span class="sc">|&gt;</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">show_diff =</span> <span class="fu">mean</span>(avg_ticket_price[holiday <span class="sc">==</span> <span class="st">"holiday"</span>]) <span class="sc">-</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>      <span class="fu">mean</span>(avg_ticket_price[holiday <span class="sc">==</span> <span class="st">"other"</span>])</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">obs_diff =</span> <span class="fu">mean</span>(show_diff)) <span class="sc">|&gt;</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>()</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>obs_diff</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>[1] 0.079</code></pre>
+<pre><code>[1] 17.4413</code></pre>
 </div>
 </div>
-<p>The p-value is the proportion of shuffled differences that were as big as (or bigger than) my real difference. Mine is <strong>0.079</strong>.</p>
+<p>Here is the function. I try it 10 times first to make sure the differences change each time.</p>
 <div class="cell">
 <details class="code-fold">
-<summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">tibble</span>(<span class="at">diff =</span> null_diffs), <span class="fu">aes</span>(<span class="at">x =</span> diff)) <span class="sc">+</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">40</span>, <span class="at">fill =</span> <span class="st">"grey70"</span>, <span class="at">color =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> obs_diff, <span class="at">color =</span> <span class="st">"red"</span>, <span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Differences in Average Ticket Price From 5,000 Shuffles"</span>,</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Red line = the difference I actually observed"</span>,</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Difference in average ticket price, holiday minus other (dollars)"</span>,</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Number of shuffles"</span>,</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Source: Playbill / The Broadway League via TidyTuesday"</span></span>
-<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>perm_data <span class="ot">&lt;-</span> <span class="cf">function</span>(rep, data) {</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  data <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="fu">group_by</span>(show, theatre) <span class="sc">|&gt;</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">mutate</span>(<span class="at">holiday_perm =</span> <span class="fu">sample</span>(holiday, <span class="at">replace =</span> <span class="cn">FALSE</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>      <span class="at">show_diff =</span> <span class="fu">mean</span>(avg_ticket_price[holiday_perm <span class="sc">==</span> <span class="st">"holiday"</span>]) <span class="sc">-</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>        <span class="fu">mean</span>(avg_ticket_price[holiday_perm <span class="sc">==</span> <span class="st">"other"</span>])</span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a>    ) <span class="sc">|&gt;</span></span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ungroup</span>() <span class="sc">|&gt;</span></span>
+<span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">summarize</span>(</span>
+<span id="cb9-11"><a href="#cb9-11" aria-hidden="true" tabindex="-1"></a>      <span class="at">perm_diff =</span> <span class="fu">mean</span>(show_diff),</span>
+<span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>      <span class="at">rep =</span> rep</span>
+<span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="fu">map</span>(<span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>), perm_data, <span class="at">data =</span> show_data) <span class="sc">|&gt;</span></span>
+<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list_rbind</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 10 × 2
+   perm_diff   rep
+       &lt;dbl&gt; &lt;int&gt;
+ 1    -2.15      1
+ 2     0.624     2
+ 3     0.469     3
+ 4     0.506     4
+ 5    -1.53      5
+ 6    -2.09      6
+ 7    -0.436     7
+ 8     0.412     8
+ 9     1.30      9
+10     0.330    10</code></pre>
+</div>
+</div>
+<p>One shuffle isn’t enough to tell, so I use <code>map()</code> to do it 5,000 times and save all the differences.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>perm_stats <span class="ot">&lt;-</span> <span class="fu">map</span>(<span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5000</span>), perm_data, <span class="at">data =</span> show_data) <span class="sc">|&gt;</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list_rbind</span>()</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>p_value <span class="ot">&lt;-</span> perm_stats <span class="sc">|&gt;</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarize</span>(<span class="at">p_val =</span> <span class="fu">mean</span>(perm_diff <span class="sc">&gt;=</span> obs_diff)) <span class="sc">|&gt;</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pull</span>()</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>p_value</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0</code></pre>
+</div>
+</div>
+<p>The p-value is the proportion of simulated differences that were as large as or larger than the observed difference. A smaller p-value would mean that the observed difference is less common under the randomization process.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Show code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>perm_stats <span class="sc">|&gt;</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> perm_diff)) <span class="sc">+</span></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>() <span class="sc">+</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_vline</span>(<span class="at">xintercept =</span> obs_diff, <span class="at">color =</span> <span class="st">"red"</span>) <span class="sc">+</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">title =</span> <span class="st">"Simulated Differences in Average Ticket Prices"</span>,</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">subtitle =</span> <span class="st">"Red line represents the observed average difference"</span>,</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">x =</span> <span class="st">"Average holiday minus other price (dollars)"</span>,</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">y =</span> <span class="st">"Number of simulations"</span>,</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Holiday labels were shuffled within each show run."</span></span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="broadwaymusicals_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="broadwaymusicals_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" alt="Histogram showing the distribution of simulated average ticket price differences. A red vertical line marks the observed difference." width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>This histogram shows the differences I got from shuffling the labels. It’s centered around zero, which makes sense since the shuffled labels have nothing to do with price. The red line is my real difference. If the red line is far out in the right tail, it’s unlikely to be just chance.</p>
+<p>The histogram shows the average differences produced by the 5,000 simulations. The red line represents the actual average difference from the data. I compare the position of this line with the simulated differences to see how unusual the observed result is under the randomization process.</p>
 </section>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
-<p>In the 2018-19 Broadway season, holiday weeks had an average ticket price about 11.17 dollars higher than other weeks (130.65 dollars compared to 119.48 dollars). My p-value was 0.079, which means that if holiday status had nothing to do with price, I’d still get a difference this big or bigger about 7.9 percent of the time just from shuffling the labels. That’s higher than the usual 0.05 cutoff, so I don’t have strong enough evidence to say holiday weeks really have higher ticket prices. The difference might still be real, since the red line is in the right tail of the histogram, but I can’t rule out chance. This only applies to show-weeks in the 2018-19 Broadway season. Also, the same shows show up in lots of weeks, so the data points aren’t totally independent, and there were only two holiday weeks, so a few expensive shows could have a big effect on the holiday average.</p>
+<p>In this project, I compared average Broadway ticket prices during holiday and other weeks in the 2018–19 season. I included Thanksgiving, the weeks before and after Christmas, and the week after New Year’s Eve.</p>
+<p>By calculating the average difference separately for each show, I accounted for the fact that different shows can have very different usual ticket prices. I then averaged these differences across shows.</p>
+<p>The average holiday ticket price was <strong>$124.04</strong>, compared with <strong>$106.6</strong> during other weeks. The average difference was <strong>$17.44</strong>.</p>
+<p>The randomization simulation produced a p-value of <strong>0</strong>. This describes how often a simulated average difference was at least as large as the observed difference when holiday labels were shuffled within each show. That’s smaller than the usual 0.05 cutoff, so I have evidence to reject the null hypothesis. This means that shows really did charge higher prices during holiday weeks.</p>
+<p>These results describe the recorded Broadway season. The simulation helps explore whether holiday status may be associated with higher ticket prices in the random process that produces show prices. Other factors, such as popularity, performers, and demand, can also influence ticket prices.</p>
 </section>
-<section id="what-i-did" class="level2">
-<h2 class="anchored" data-anchor-id="what-i-did">What I did</h2>
-<p>I used the Broadway grosses data to test if ticket prices are higher during the holiday weeks. I wrote a function called <code>shuffle_diff()</code> that shuffles the week labels and finds the difference in average price. I used <code>map_dbl()</code> to run it 5,000 times, then compared my real difference to the shuffled ones using a histogram and a p-value.</p>
+<section id="sources" class="level2">
+<h2 class="anchored" data-anchor-id="sources">Sources</h2>
+<p>Cookson, A. (2020). <em>Broadway grosses</em>. TidyTuesday, April 28, 2020. Data collected from Playbill and The Broadway League. <a href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2020/2020-04-28">GitHub repository</a>.</p>
+<p>Playbill. (n.d.). <em>Broadway grosses</em>. <a href="https://www.playbill.com/grosses">Playbill</a>.</p>
 
 
 </section>

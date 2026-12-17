@@ -20,6 +20,11 @@ I define the holiday weeks as the weeks ending November 25, December 23, Decembe
 
 I first explore the ticket prices in the dataset. Then, I will calculate the difference in average ticket price for each show between holiday and other weeks. Finally, I use a randomization simulation to explore whether the observed difference could be explained by chance.
 
+My hypotheses are:
+
+- Null hypothesis: Within a show, the average ticket price is the same in holiday weeks and other weeks.
+- Alternative hypothesis: Within a show, the average ticket price is higher in holiday weeks than in other weeks.
+
 ## The data
 
 Each row represents one show in one week. The variables I use are:
@@ -131,42 +136,57 @@ A positive average difference means that shows had higher average ticket prices 
 
 The observed difference describes the shows in this particular season. Since I have the recorded prices for the season, I can directly calculate whether the average holiday price was higher.
 
-I also use a randomization simulation to explore whether the observed difference could be explained by chance. The null hypothesis is that holiday status is not associated with ticket prices within each show. The alternative hypothesis is that holiday weeks are associated with higher ticket prices.
+I also use a randomization simulation to explore whether the observed difference could be explained by chance. My function `perm_data()` randomly mixes up the "holiday" and "other" labels separately within each show, then finds the average difference again. This keeps the number of holiday and other weeks for each show the same. If nothing is going on, the labels don't matter, so shuffling them shows what differences happen just by chance.
 
-For each simulation, I shuffle the holiday labels separately within each show. This keeps the number of holiday and other observations for each show the same. I then calculate the average difference again.
+First, here is the observed difference:
 
 ```{r}
 set.seed(2026)
 
-shuffle_diff <- function(data) {
+obs_diff <- show_data |>
+  group_by(show, theatre) |>
+  summarize(
+    show_diff = mean(avg_ticket_price[holiday == "holiday"]) -
+      mean(avg_ticket_price[holiday == "other"])
+  ) |>
+  ungroup() |>
+  summarize(obs_diff = mean(show_diff)) |>
+  pull()
 
-  shuffled <- data |>
+obs_diff
+```
+
+Here is the function. I try it 10 times first to make sure the differences change each time.
+
+```{r}
+perm_data <- function(rep, data) {
+  data |>
     group_by(show, theatre) |>
-    mutate(holiday = sample(holiday))
-
-  shuffled_means <- shuffled |>
-    group_by(show, theatre, holiday) |>
-    summarize(mean_price = mean(avg_ticket_price))
-
-  shuffled_differences <- shuffled_means |>
-    pivot_wider(
-      names_from = holiday,
-      values_from = mean_price
+    mutate(holiday_perm = sample(holiday, replace = FALSE)) |>
+    summarize(
+      show_diff = mean(avg_ticket_price[holiday_perm == "holiday"]) -
+        mean(avg_ticket_price[holiday_perm == "other"])
     ) |>
-    mutate(difference = holiday - other)
-
-  average_difference <- shuffled_differences |>
-    group_by(all_shows = 1) |>
-    summarize(mean_difference = mean(difference))
-
-  as.numeric(average_difference[1, 1])
+    ungroup() |>
+    summarize(
+      perm_diff = mean(show_diff),
+      rep = rep
+    )
 }
 
-null_diffs <- map_dbl(1:5000, ~ shuffle_diff(show_data))
+map(c(1:10), perm_data, data = show_data) |>
+  list_rbind()
+```
 
-obs_diff <- as.numeric(show_summary[1, 4])
+One shuffle isn't enough to tell, so I use `map()` to do it 5,000 times and save all the differences.
 
-p_value <- mean(null_diffs >= obs_diff)
+```{r}
+perm_stats <- map(c(1:5000), perm_data, data = show_data) |>
+  list_rbind()
+
+p_value <- perm_stats |>
+  summarize(p_val = mean(perm_diff >= obs_diff)) |>
+  pull()
 
 p_value
 ```
@@ -176,17 +196,10 @@ The p-value is the proportion of simulated differences that were as large as or 
 ```{r}
 #| fig-alt: "Histogram showing the distribution of simulated average ticket price differences. A red vertical line marks the observed difference."
 
-ggplot(tibble(diff = null_diffs), aes(x = diff)) +
-  geom_histogram(
-    bins = 40,
-    fill = "grey70",
-    color = "white"
-  ) +
-  geom_vline(
-    xintercept = obs_diff,
-    color = "red",
-    linewidth = 1
-  ) +
+perm_stats |>
+  ggplot(aes(x = perm_diff)) +
+  geom_histogram() +
+  geom_vline(xintercept = obs_diff, color = "red") +
   labs(
     title = "Simulated Differences in Average Ticket Prices",
     subtitle = "Red line represents the observed average difference",
@@ -206,7 +219,7 @@ By calculating the average difference separately for each show, I accounted for 
 
 The average holiday ticket price was **$`r round(show_summary$average_holiday_price, 2)`**, compared with **$`r round(show_summary$average_other_price, 2)`** during other weeks. The average difference was **$`r round(obs_diff, 2)`**.
 
-The randomization simulation produced a p-value of **`r round(p_value, 3)`**. This describes how often a simulated average difference was at least as large as the observed difference when holiday labels were shuffled within each show.
+The randomization simulation produced a p-value of **`r round(p_value, 4)`**. This describes how often a simulated average difference was at least as large as the observed difference when holiday labels were shuffled within each show. `r if (p_value < 0.05) "That's smaller than the usual 0.05 cutoff, so I have evidence to reject the null hypothesis. This means that shows really did charge higher prices during holiday weeks." else "That's bigger than the usual 0.05 cutoff, so I don't have strong enough evidence to reject the null hypothesis. This means I can't say that holiday weeks really have higher ticket prices."`
 
 These results describe the recorded Broadway season. The simulation helps explore whether holiday status may be associated with higher ticket prices in the random process that produces show prices. Other factors, such as popularity, performers, and demand, can also influence ticket prices.
 
