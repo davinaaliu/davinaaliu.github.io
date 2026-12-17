@@ -368,11 +368,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 1              40                  124.                107.               17.4</code></pre>
 </div>
 </div>
-<p>A positive average difference means that shows had higher average ticket prices during holiday weeks. A negative difference means that prices were lower during holiday weeks.</p>
+<p>The average difference is the average of each show’s holiday price minus its other-week price. Mine is positive (about $17.40), which means that, on average, the 40 shows had higher ticket prices in holiday weeks than in their own other weeks. A negative average difference would have meant the opposite.</p>
 </section>
 <section id="the-simulation" class="level2">
 <h2 class="anchored" data-anchor-id="the-simulation">The simulation</h2>
-<p>The observed difference describes the shows in this particular season. Since I have the recorded prices for the season, I can directly calculate whether the average holiday price was higher.</p>
+<p>The observed difference describes the shows in this particular season. Since I have the recorded prices for this season, I can directly calculate whether the average holiday price was higher.</p>
 <p>I also use a randomization simulation to explore whether the observed difference could be explained by chance. My function <code>perm_data()</code> randomly mixes up the “holiday” and “other” labels separately within each show, then finds the average difference again. This keeps the number of holiday and other weeks for each show the same. If nothing is going on, the labels don’t matter, so shuffling them shows what differences happen just by chance.</p>
 <p>First, here is the observed difference:</p>
 <div class="cell">
@@ -415,7 +415,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    )</span>
 <span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>}</span>
 <span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="fu">map</span>(<span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>), perm_data, <span class="at">data =</span> show_data) <span class="sc">|&gt;</span></span>
+<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a><span class="fu">map</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, perm_data, <span class="at">data =</span> show_data) <span class="sc">|&gt;</span></span>
 <span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list_rbind</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
@@ -434,11 +434,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 10     0.330    10</code></pre>
 </div>
 </div>
-<p>One shuffle isn’t enough to tell, so I use <code>map()</code> to do it 5,000 times and save all the differences.</p>
+<p>One shuffle isn’t enough to tell, so I use <code>map()</code> to do it 1,000 times and save all the differences.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>perm_stats <span class="ot">&lt;-</span> <span class="fu">map</span>(<span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">5000</span>), perm_data, <span class="at">data =</span> show_data) <span class="sc">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>perm_stats <span class="ot">&lt;-</span> <span class="fu">map</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">1000</span>, perm_data, <span class="at">data =</span> show_data) <span class="sc">|&gt;</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">list_rbind</span>()</span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>p_value <span class="ot">&lt;-</span> perm_stats <span class="sc">|&gt;</span></span>
@@ -451,7 +451,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <pre><code>[1] 0</code></pre>
 </div>
 </div>
-<p>The p-value is the proportion of simulated differences that were as large as or larger than the observed difference. A smaller p-value would mean that the observed difference is less common under the randomization process.</p>
+<p>The p-value is the proportion of the 1,000 simulated differences that were greater than or equal to the observed difference. My p-value is close to 0, which means none of the shuffled differences were as large as the observed difference. Since I only ran 1,000 shuffles, this really means the p-value is less than 1 in 1,000 (0.001), not that it is exactly 0.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -470,19 +470,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell-output-display">
 <div>
 <figure class="figure">
-<p><img src="broadwaymusicals_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" alt="Histogram showing the distribution of simulated average ticket price differences. A red vertical line marks the observed difference." width="672"></p>
+<p><img src="broadwaymusicals_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" alt="Histogram showing the distribution of 1,000 simulated average ticket price differences. A red vertical line marks the observed difference." width="672"></p>
 </figure>
 </div>
 </div>
 </div>
-<p>The histogram shows the average differences produced by the 5,000 simulations. The red line represents the actual average difference from the data. I compare the position of this line with the simulated differences to see how unusual the observed result is under the randomization process.</p>
+<p>The histogram shows the average differences produced by the 1,000 simulations. The red line represents the actual average difference from the data. I compare the position of this line with the simulated differences to see how unusual the observed result is under the randomization process.</p>
 </section>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
 <p>In this project, I compared average Broadway ticket prices during holiday and other weeks in the 2018–19 season. I included Thanksgiving, the weeks before and after Christmas, and the week after New Year’s Eve.</p>
 <p>By calculating the average difference separately for each show, I accounted for the fact that different shows can have very different usual ticket prices. I then averaged these differences across shows.</p>
-<p>The average holiday ticket price was $124.04, compared with $106.6 during other weeks. The average difference was $17.44.</p>
-<p>The randomization simulation produced a p-value close to 0. This describes how often a simulated average difference was at least as large as the observed difference when holiday labels were shuffled within each show. That’s smaller than the usual 0.05 cutoff, so I have evidence to reject the null hypothesis. This means that shows really did charge higher prices during holiday weeks.</p>
+<p>The average holiday ticket price was $124, compared with $107 during other weeks. The average difference was $17.40.</p>
+<p>The randomization simulation produced a p-value is less than 0.001. This describes how often a simulated average difference was at least as large as the observed difference when holiday labels were shuffled within each show.</p>
+<p>Since the p-value is below 0.05, I have evidence to reject the null hypothesis. This suggests that holiday weeks were associated with higher average ticket prices in this season.</p>
 <p>These results describe the recorded Broadway season. The simulation helps explore whether holiday status may be associated with higher ticket prices in the random process that produces show prices. Other factors, such as popularity, performers, and demand, can also influence ticket prices.</p>
 </section>
 <section id="sources" class="level2">

@@ -130,11 +130,11 @@ show_summary <- show_differences |>
 show_summary
 ```
 
-A positive average difference means that shows had higher average ticket prices during holiday weeks. A negative difference means that prices were lower during holiday weeks.
+The average difference is the average of each show's holiday price minus its other-week price. Mine is positive (about $17.40), which means that, on average, the 40 shows had higher ticket prices in holiday weeks than in their own other weeks. A negative average difference would have meant the opposite.
 
 ## The simulation
 
-The observed difference describes the shows in this particular season. Since I have the recorded prices for the season, I can directly calculate whether the average holiday price was higher.
+The observed difference describes the shows in this particular season. Since I have the recorded prices for this season, I can directly calculate whether the average holiday price was higher.
 
 I also use a randomization simulation to explore whether the observed difference could be explained by chance. My function `perm_data()` randomly mixes up the "holiday" and "other" labels separately within each show, then finds the average difference again. This keeps the number of holiday and other weeks for each show the same. If nothing is going on, the labels don't matter, so shuffling them shows what differences happen just by chance.
 
@@ -174,14 +174,14 @@ perm_data <- function(rep, data) {
     )
 }
 
-map(c(1:10), perm_data, data = show_data) |>
+map(1:10, perm_data, data = show_data) |>
   list_rbind()
 ```
 
-One shuffle isn't enough to tell, so I use `map()` to do it 5,000 times and save all the differences.
+One shuffle isn't enough to tell, so I use `map()` to do it 1,000 times and save all the differences.
 
 ```{r}
-perm_stats <- map(c(1:5000), perm_data, data = show_data) |>
+perm_stats <- map(1:1000, perm_data, data = show_data) |>
   list_rbind()
 
 p_value <- perm_stats |>
@@ -191,10 +191,10 @@ p_value <- perm_stats |>
 p_value
 ```
 
-The p-value is the proportion of simulated differences that were as large as or larger than the observed difference. A smaller p-value would mean that the observed difference is less common under the randomization process.
+The p-value is the proportion of the 1,000 simulated differences that were greater than or equal to the observed difference. My p-value is close to 0, which means none of the shuffled differences were as large as the observed difference. Since I only ran 1,000 shuffles, this really means the p-value is less than 1 in 1,000 (0.001), not that it is exactly 0.
 
 ```{r}
-#| fig-alt: "Histogram showing the distribution of simulated average ticket price differences. A red vertical line marks the observed difference."
+#| fig-alt: "Histogram showing the distribution of 1,000 simulated average ticket price differences. A red vertical line marks the observed difference."
 
 perm_stats |>
   ggplot(aes(x = perm_diff)) +
@@ -209,7 +209,7 @@ perm_stats |>
   )
 ```
 
-The histogram shows the average differences produced by the 5,000 simulations. The red line represents the actual average difference from the data. I compare the position of this line with the simulated differences to see how unusual the observed result is under the randomization process.
+The histogram shows the average differences produced by the 1,000 simulations. The red line represents the actual average difference from the data. I compare the position of this line with the simulated differences to see how unusual the observed result is under the randomization process.
 
 ## Conclusion
 
@@ -217,9 +217,11 @@ In this project, I compared average Broadway ticket prices during holiday and ot
 
 By calculating the average difference separately for each show, I accounted for the fact that different shows can have very different usual ticket prices. I then averaged these differences across shows.
 
-The average holiday ticket price was $124.04, compared with $106.6 during other weeks. The average difference was $17.44.
+The average holiday ticket price was $124, compared with $107 during other weeks. The average difference was $17.40.
 
-The randomization simulation produced a p-value close to 0. This describes how often a simulated average difference was at least as large as the observed difference when holiday labels were shuffled within each show. That's smaller than the usual 0.05 cutoff, so I have evidence to reject the null hypothesis. This means that shows really did charge higher prices during holiday weeks.
+The randomization simulation produced a p-value is less than 0.001. This describes how often a simulated average difference was at least as large as the observed difference when holiday labels were shuffled within each show.
+
+Since the p-value is below 0.05, I have evidence to reject the null hypothesis. This suggests that holiday weeks were associated with higher average ticket prices in this season.
 
 These results describe the recorded Broadway season. The simulation helps explore whether holiday status may be associated with higher ticket prices in the random process that produces show prices. Other factors, such as popularity, performers, and demand, can also influence ticket prices.
 
