@@ -1,0 +1,16 @@
+---
+title: "Wardrobe Studio"
+format: html
+---
+
+An interactive digital wardrobe with the option to integrate an AI stylist that helps users organize their closet and generate outfit ideas. Users add photos of clothes, makeup, and accessories to their virtual wardrobe and can play around with outfit combinations. Built through prompting Claude, using Claude Code, and Netlify.
+
+[Open Website ↗](https://wardrobestudio.netlify.app/){.btn .btn-primary target="_blank"}
+
+<iframe 
+  src="https://wardrobestudio.netlify.app/" 
+  width="100%" 
+  height="750px" 
+  style="border: 1px solid #e0e0e0; border-radius: 10px; margin-top: 1rem;"
+  title="Wardrobe Studio Web App">
+</iframe>

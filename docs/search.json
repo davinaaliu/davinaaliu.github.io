@@ -404,5 +404,19 @@
     "title": "Racial Differences in Traffic Stop Searches",
     "section": "Vehicular and Pedestrian Stops",
     "text": "Vehicular and Pedestrian Stops\nThese tables could include pedestrian stops as well as vehicular stops. Since I wanted to focus traffic stops, I first checked how many stops of each type there are in each city.\n\n\nShow code\nSELECT\n    city,\n    type,\n    COUNT(*) AS total_stops\nFROM (\n    SELECT 'Oakland' AS city, date, type\n    FROM ca_oakland_2020_04_01\n\n    UNION ALL\n\n    SELECT 'New Orleans', date, type\n    FROM la_new_orleans_2020_04_01\n\n    UNION ALL\n\n    SELECT 'Hartford', date, type\n    FROM ct_hartford_2020_04_01\n) AS all_stops\nWHERE date &gt;= '2014-01-01'\n    AND date &lt; '2016-07-01'\nGROUP BY city, type\nORDER BY city, total_stops DESC;\n\n\n\n7 records\n\n\ncity\ntype\ntotal_stops\n\n\n\n\nHartford\nvehicular\n15187\n\n\nNew Orleans\nvehicular\n98439\n\n\nNew Orleans\nNA\n38731\n\n\nNew Orleans\npedestrian\n12423\n\n\nOakland\nvehicular\n58786\n\n\nOakland\nNA\n13844\n\n\nOakland\npedestrian\n2010\n\n\n\n\n\nIn order to generate the results below, I only included traffic stops by querying for type = ‘vehicular’. There are some records without a type in Oakland and New Orleans, which appear as NA above. In my opinion it’s likely that some of these are pedestrian stops as well, but I opted to exclude these records since I wasn’t certain. In both cities, these were subjected to search far more frequently than were traffic stops, so excluding them likely undercounts the search rates depicted below."
+  },
+  {
+    "objectID": "wardrobestudio.html",
+    "href": "wardrobestudio.html",
+    "title": "Wardrobe Studio",
+    "section": "",
+    "text": "An interactive digital wardrobe with the option to integrate an AI stylist that helps users organize their closet and generate outfit ideas. Users add photos of clothes, makeup, and accessories to their virtual wardrobe and can play around with outfit combinations. Built through prompting Claude, using Claude Code, and Netlify.\nOpen Website ↗"
+  },
+  {
+    "objectID": "wardrobestudio.html#wardrobe-studio",
+    "href": "wardrobestudio.html#wardrobe-studio",
+    "title": "Wardrobe Studio",
+    "section": "",
+    "text": "An interactive digital wardrobe with the option to integrate an AI stylist that helps users organize their closet and generate outfit ideas. Users add photos of clothes, makeup, and accessories to their virtual wardrobe and can play around with outfit combinations. Built through prompting Claude, using Claude Code, and Netlify.\nOpen Full App ↗"
   }
 ]
