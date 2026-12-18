@@ -189,13 +189,13 @@ The median represents the middle song length when all the songs are arranged fro
 
 ## Conclusion
 
-In this analysis, I wanted to see whether albums with more songs receive higher ratings. I counted the number of songs on each album and compared those numbers to the album ratings using a scatterplot and correlation.
+For my trendline, I chose to explore the correlation between album rating and the number of songs on an album using a scatterplot.
 
-The scatterplot helps show whether there is a relationship between album length and ratings. However, having more songs does not necessarily mean that an album will receive a higher rating. Other factors, such as the music itself, the album's release, and personal preferences, can also affect how people rate an album.
+In the scatterplot above, we can see that there seems to be some kind of trend relating to the number of songs in an album and its rating. However, by no means does this guarantee an album with a certain amount of songs will get a certain rating. Many other factors can contribute to an album’s rating (quality of the music, when the album was released, personal taste, etc.)
 
-I also looked at individual song lengths using a boxplot. This helped me compare how song durations vary across Taylor Swift's albums.
+I made a boxplot of the lengths of all individual songs.
 
-Overall, the scatterplot shows that albums with more songs tend to receive slightly higher ratings. The trend line goes upward, which suggests a positive relationship between the number of songs and album ratings. However, this relationship is not very strong because some albums with fewer songs also received high ratings. This shows that having more songs might be related to a higher album rating, but it does not guarantee one.
+From the scatterplot it can be seen that there is a slight positive correlation between number of songs on an album and the album’s rating, with the trend line increasing. However, there are many cases where albums with fewer songs are still rated highly, indicating that there are many other factors at play when determining the quality of an album.
 
 ## Data Sources
 
