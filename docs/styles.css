@@ -145,3 +145,37 @@ main.content img:not(.about-image) {
   border: 1px solid #dfd7d2;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
+
+/* Contact Form */
+.contact-form {
+  max-width: 650px;
+  margin: 2rem auto;
+}
+
+.contact-form label {
+  display: block;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  margin-top: 1.2rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  background-color: #fcfaf7;
+  border: 1px solid #d5c7c2;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #6b8761;
+}
+
+.contact-form button {
+  margin-top: 1.5rem;
+}
