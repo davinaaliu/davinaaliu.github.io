@@ -20,7 +20,7 @@ website:
             href: broadwaymusicals.qmd
           - text: Netflix Prize Ethics
             href: forbes.qmd
-          - text: Stanford Open Policing
+          - text: Race and Traffic Searches
             href: stanfordopenpolicing.qmd
       - text: Website Presentation
         href: presentation.qmd
