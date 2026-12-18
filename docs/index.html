@@ -9,7 +9,7 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=DM+Mono:wght@400;500&family=Mrs+Saint+Delafield&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=DM+Mono:wght@400;500&family=Caveat:wght@500..700&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="magazine/magazine.css">
 </head>
 <body>
@@ -32,28 +32,40 @@
 
 <!-- ============ 00 COVER ============ -->
 <section class="page cover" data-title="Cover" data-nofolio>
-  <img class="cover-photo" src="magazine/img/davina-cover.jpg" alt="Portrait of Davina Liu smiling against a lavender studio backdrop" decoding="async">
-  <div class="cover-shade" aria-hidden="true"></div>
   <div class="cover-top"><span>Vol. 02</span><span>The Data Issue</span><span>Winter 2026</span></div>
   <h1 class="masthead">DAVINA</h1>
   <p class="cover-tag">Applied math &middot; Data science &middot; Pomona College</p>
 
-  <div class="cl cl-a">
-    <b>Do longer albums score higher?</b>
-    <span>A Taylor Swift investigation</span>
-  </div>
-  <div class="cl cl-b">
-    <em class="script">She's obsessed!</em>
-    <span>9 things on her desk right now</span>
-  </div>
-  <div class="cl cl-c">
-    <b>When anonymous isn't</b>
-    <span>The Netflix Prize, revisited</span>
-  </div>
-  <div class="cover-big" aria-hidden="true"><span class="num">6</span><span class="lbl">stories<br>told in R</span></div>
-  <div class="cl cl-d"><b>+ Inside my tote</b><span>3 projects built at the 5Cs</span></div>
+  <figure class="cover-portrait">
+    <span class="tape" aria-hidden="true"></span>
+    <img src="magazine/img/davina-cover.jpg" alt="Portrait of Davina Liu smiling against a lavender studio backdrop" decoding="async">
+  </figure>
+  <p class="cover-editor script" aria-hidden="true">the editor!</p>
   <div class="cover-sticker" aria-hidden="true"><span>flip<br>through</span></div>
-  <div class="barcode" aria-hidden="true"><i></i><small>0 26 1218 DL</small></div>
+
+  <div class="cover-lines">
+    <div class="cl cl-a">
+      <b>Do longer albums score higher?</b>
+      <span>A Taylor Swift investigation</span>
+    </div>
+    <div class="cl cl-b">
+      <em class="script">She's obsessed!</em>
+      <span>9 things on her desk right now</span>
+    </div>
+    <div class="cl cl-big">
+      <span class="num">6</span>
+      <span class="lbl">stories<br>told in R</span>
+    </div>
+    <div class="cl cl-c">
+      <b>When anonymous isn't</b>
+      <span>The Netflix Prize, revisited</span>
+    </div>
+  </div>
+
+  <div class="cover-band">
+    <p><b>+ Inside my tote</b> 3 projects built at the 5Cs</p>
+    <div class="barcode" aria-hidden="true"><i></i><small>0 26 1218 DL</small></div>
+  </div>
 </section>
 
 <!-- ============ 01 CONTENTS ============ -->
@@ -160,7 +172,7 @@
   </div>
 
   <div class="obj o7"><span class="no">07.</span>
-    <div class="ticket" role="img" aria-label="Broadway ticket"><span>Admit one</span><b>Orchestra &middot; Row F</b><small>Holiday week</small></div>
+    <div class="ticket" role="img" aria-label="Broadway ticket"><span>Admit one</span><b>Row F, seat 12</b><small>Holiday week</small></div>
   </div>
 
   <div class="obj o8"><span class="no">08.</span>
@@ -342,7 +354,7 @@
     <div class="gel"><i></i><i></i><i></i><i></i></div>
     <div class="paper"><b>R&Eacute;SUM&Eacute;</b><i></i><i></i><i></i><i></i></div>
   </div>
-  <p class="callout c-phone"><b>Wardrobe Studio</b> a digital closet with an AI stylist. Built with Claude Code &amp; Netlify.</p>
+  <p class="callout c-phone"><b>Wardrobe Studio</b> a digital closet with an AI stylist.</p>
   <p class="callout c-planner"><b>Fivefold</b> semester planner for the 5Cs, with 5C Product Space.</p>
   <p class="callout c-gel"><b>GelDoctor</b> gel electrophoresis analysis, with P-ai.</p>
   <p class="callout c-paper"><b>R&eacute;sum&eacute;</b> one page, always packed. <a href="Davina-Liu-Resume.pdf" target="_blank" rel="noopener">Open ↗</a></p>
@@ -396,7 +408,7 @@
     <li><b>And now:</b> the whole site becomes a magazine you can flip through</li>
   </ul>
   <a class="readmore" href="presentation.html">See the slide presentation &rarr;</a>
-  <p class="colophon">Set in Bodoni Moda, Newsreader, Anton &amp; DM Mono. Made with Quarto, R, HTML, CSS &amp; a little JavaScript.</p>
+  <p class="colophon">Set in Bodoni Moda, Newsreader, Anton, Caveat &amp; DM Mono. Made with Quarto, R, HTML, CSS &amp; a little JavaScript.</p>
 </section>
 
 <!-- ============ 16 LETTERS TO THE EDITOR ============ -->
