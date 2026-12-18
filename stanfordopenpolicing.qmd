@@ -14,25 +14,17 @@ execute:
 
 ## Introduction
 
-For this project, I wanted to look at traffic stops and see whether search rates differed between racial groups. I decided to compare Oakland, San Francisco, and San Diego using data from the Stanford Open Policing Project. I also wanted to see whether search rates changed over time in these three cities.
+For this project, I analyzed racial disparities in police searches following traffic stops by looking at traffic stop data in Oakland, New Orleans, and Hartford and whether searches differed among racial groups. Specifically, I examined whether Black drivers are more likely than white drivers to be searched out of Oakland, New Orleans, and Hartford and whether the racial search gap changes over time. Oakland, New Orleans, and Hartford were selected for analysis because the racial disparity in searches out of these cities appears to differ in interesting ways.
 
 ## Data and Sources
 
 I used three tables from the MariaDB traffic database:
 
 - `ca_oakland_2020_04_01`
-- `ca_san_francisco_2020_04_01`
-- `ca_san_diego_2020_04_01`
+- `la_new_orleans_2020_04_01`
+- `ct_hartford_2020_04_01`
 
-The data comes from the [Stanford Open Policing Project](https://openpolicing.stanford.edu/data/), which collects information about traffic stops across the United States.
-
-I focused on January 2014 through June 2016 so that I could compare the same time period across all three cities. The main columns I used were `date`, `subject_race`, and `search_conducted`.
-
-**Sources:**
-
-Pierson, E., Simoiu, C., Overgoor, J., et al. (2020). A large-scale analysis of racial disparities in police stops across the United States. *Nature Human Behaviour*.
-
-Stanford Open Policing Project. https://openpolicing.stanford.edu/data/
+I focused on January 2014 through June 2016 so that I could compare the same time period across all three cities. The main columns I used were `date`, `subject_race`, `search_conducted`, and `type`. The `type` column says whether a stop was a vehicular stop or a pedestrian stop.
 
 ## Connecting to the Database
 
@@ -48,9 +40,42 @@ traffic <- DBI::dbConnect(
 )
 ```
 
+## Vehicular and Pedestrian Stops
+
+These tables could include pedestrian stops as well as vehicular stops. Since I wanted to focus traffic stops, I first checked how many stops of each type there are in each city.
+
+```{sql}
+--| connection: traffic
+
+SELECT
+    city,
+    type,
+    COUNT(*) AS total_stops
+FROM (
+    SELECT 'Oakland' AS city, date, type
+    FROM ca_oakland_2020_04_01
+
+    UNION ALL
+
+    SELECT 'New Orleans', date, type
+    FROM la_new_orleans_2020_04_01
+
+    UNION ALL
+
+    SELECT 'Hartford', date, type
+    FROM ct_hartford_2020_04_01
+) AS all_stops
+WHERE date >= '2014-01-01'
+    AND date < '2016-07-01'
+GROUP BY city, type
+ORDER BY city, total_stops DESC;
+```
+
+In order to generate the results below, I only included traffic stops by querying for type = ‘vehicular’. There are some records without a type in Oakland and New Orleans, which appear as NA above. In my opinion it’s likely that some of these are pedestrian stops as well, but I opted to exclude these records since I wasn’t certain. In both cities, these were subjected to search far more frequently than were traffic stops, so excluding them likely undercounts the search rates depicted below.
+
 ## Research Question 1: Do Search Rates Differ by Race and City?
 
-First, I combined the three tables so I could compare search rates across the cities. I counted the total number of stops and searches for each racial group and calculated the percentage of stops that resulted in a search.
+First, I combined the three tables so I could compare search rates across the cities. I counted the total number of vehicular stops and searches for each racial group and calculated the percentage of stops that resulted in a search.
 
 ```{sql}
 --| connection: traffic
@@ -62,21 +87,22 @@ SELECT
     SUM(search_conducted = 1) AS total_searches,
     ROUND(100 * AVG(search_conducted = 1), 2) AS search_rate
 FROM (
-    SELECT 'Oakland' AS city, date, subject_race, search_conducted
+    SELECT 'Oakland' AS city, date, subject_race, search_conducted, type
     FROM ca_oakland_2020_04_01
 
     UNION ALL
 
-    SELECT 'San Francisco', date, subject_race, search_conducted
-    FROM ca_san_francisco_2020_04_01
+    SELECT 'New Orleans', date, subject_race, search_conducted, type
+    FROM la_new_orleans_2020_04_01
 
     UNION ALL
 
-    SELECT 'San Diego', date, subject_race, search_conducted
-    FROM ca_san_diego_2020_04_01
+    SELECT 'Hartford', date, subject_race, search_conducted, type
+    FROM ct_hartford_2020_04_01
 ) AS all_stops
 WHERE date >= '2014-01-01'
     AND date < '2016-07-01'
+    AND type = 'vehicular'
     AND subject_race IS NOT NULL
     AND search_conducted IS NOT NULL
 GROUP BY city, subject_race
@@ -87,6 +113,8 @@ ORDER BY city, search_rate DESC;
 
 ```{r}
 library(ggplot2)
+library(dplyr)
+library(tidyr)
 
 search_results <- DBI::dbGetQuery(traffic, "
     SELECT
@@ -96,17 +124,18 @@ search_results <- DBI::dbGetQuery(traffic, "
         SUM(search_conducted = 1) AS total_searches,
         ROUND(100 * AVG(search_conducted = 1), 2) AS search_rate
     FROM (
-        SELECT 'Oakland' AS city, date, subject_race, search_conducted
+        SELECT 'Oakland' AS city, date, subject_race, search_conducted, type
         FROM ca_oakland_2020_04_01
         UNION ALL
-        SELECT 'San Francisco', date, subject_race, search_conducted
-        FROM ca_san_francisco_2020_04_01
+        SELECT 'New Orleans', date, subject_race, search_conducted, type
+        FROM la_new_orleans_2020_04_01
         UNION ALL
-        SELECT 'San Diego', date, subject_race, search_conducted
-        FROM ca_san_diego_2020_04_01
+        SELECT 'Hartford', date, subject_race, search_conducted, type
+        FROM ct_hartford_2020_04_01
     ) AS all_stops
     WHERE date >= '2014-01-01'
         AND date < '2016-07-01'
+        AND type = 'vehicular'
         AND subject_race IS NOT NULL
         AND search_conducted IS NOT NULL
     GROUP BY city, subject_race
@@ -124,13 +153,29 @@ ggplot(search_results, aes(x = subject_race, y = search_rate, fill = city)) +
   theme_minimal()
 ```
 
-Looking at the results, Black drivers had the highest search rates in all three cities. In Oakland, the search rate for Black drivers was 35.29%, compared to 13.01% for white drivers. In San Diego, the rates were 9.14% and 2.77%, respectively. San Francisco also showed a difference, with 15.14% for Black drivers and 2.03% for white drivers.
+To compare the cities, I looked at the gap between the search rate for Black drivers and the search rate for white drivers in each city.
 
-Oakland had the highest search rates overall. These results show that search rates differed across racial groups and cities during this time period.
+```{r}
+gap_table <- search_results |>
+  mutate(subject_race = tolower(subject_race)) |>
+  filter(subject_race %in% c("black", "white")) |>
+  select(city, subject_race, search_rate) |>
+  pivot_wider(names_from = subject_race, values_from = search_rate) |>
+  mutate(gap = round(black - white, 2)) |>
+  arrange(gap)
+
+gap_table
+```
+
+I note that I do not perform any sort of statistical analysis or test, so I simply note the magnitudes of the differences and not anything about their statistical significance. The magnitudes of the differences vary greatly by city. Hartford’s difference is the smallest at 0.38 percentage points with Blacks having a higher search rate (34.03% vs. 33.65%). In New Orleans Blacks have a search rate 5.00 percentage points higher than Whites (11.46% vs. 6.46%). In Oakland Whites have a much lower search rate and Blacks are approximately 3.4 times as likely to have a search (25.08% vs. 5.69%).
+
+My final note is that even though the gap between the search rates of white and Black drivers in Hartford was the smallest out of the three cities, search rates themselves varied greatly from 2014 to 2016 in Hartford, dropping from around 58% to around 2% (see Research Question 2), so I wouldn’t necessarily read too much into this finding.
+
+Another important caveat: we can’t tell from these statistics whether police targeted one racial group for searches and not another (an example of what is called “selective enforcement”), or if one group simply has more opportunities (e.g., may be stopped or pulled over more often and provide officers with more opportunities to perform a search) for officer-initiated searches. Some researchers who’ve worked with this data have used statistical techniques to look at what fractions of officer-initiated searches result in the finding of contraband (Pierson et al., 2020), but I haven’t pursued those analyses here, so I can’t tell you which explanation is most correct.
 
 ## Research Question 2: How Do Search Rates Change Over Time?
 
-For my second question, I wanted to see whether search rates changed between 2014 and 2016. I used the same three tables and grouped the results by city and year.
+For my second question, I wanted to see whether search rates changed between 2014 and 2016. I used the same three tables, kept only vehicular stops, and grouped the results by city and year.
 
 ```{sql}
 --| connection: traffic
@@ -142,21 +187,22 @@ SELECT
     SUM(search_conducted = 1) AS total_searches,
     ROUND(100 * AVG(search_conducted = 1), 2) AS search_rate
 FROM (
-    SELECT 'Oakland' AS city, date, search_conducted
+    SELECT 'Oakland' AS city, date, search_conducted, type
     FROM ca_oakland_2020_04_01
 
     UNION ALL
 
-    SELECT 'San Francisco', date, search_conducted
-    FROM ca_san_francisco_2020_04_01
+    SELECT 'New Orleans', date, search_conducted, type
+    FROM la_new_orleans_2020_04_01
 
     UNION ALL
 
-    SELECT 'San Diego', date, search_conducted
-    FROM ca_san_diego_2020_04_01
+    SELECT 'Hartford', date, search_conducted, type
+    FROM ct_hartford_2020_04_01
 ) AS all_stops
 WHERE date >= '2014-01-01'
     AND date < '2016-07-01'
+    AND type = 'vehicular'
     AND search_conducted IS NOT NULL
 GROUP BY city, YEAR(date)
 ORDER BY year, city;
@@ -173,17 +219,18 @@ yearly_results <- DBI::dbGetQuery(traffic, "
         SUM(search_conducted = 1) AS total_searches,
         ROUND(100 * AVG(search_conducted = 1), 2) AS search_rate
     FROM (
-        SELECT 'Oakland' AS city, date, search_conducted
+        SELECT 'Oakland' AS city, date, search_conducted, type
         FROM ca_oakland_2020_04_01
         UNION ALL
-        SELECT 'San Francisco', date, search_conducted
-        FROM ca_san_francisco_2020_04_01
+        SELECT 'New Orleans', date, search_conducted, type
+        FROM la_new_orleans_2020_04_01
         UNION ALL
-        SELECT 'San Diego', date, search_conducted
-        FROM ca_san_diego_2020_04_01
+        SELECT 'Hartford', date, search_conducted, type
+        FROM ct_hartford_2020_04_01
     ) AS all_stops
     WHERE date >= '2014-01-01'
         AND date < '2016-07-01'
+        AND type = 'vehicular'
         AND search_conducted IS NOT NULL
     GROUP BY city, YEAR(date)
     ORDER BY year, city
@@ -201,8 +248,23 @@ ggplot(yearly_results, aes(x = year, y = search_rate, color = city, group = city
   theme_minimal()
 ```
 
-The yearly results help show whether search rates changed over time in each city. The 2016 results only include January through June, so they do not represent a full year.
+```{r}
+#| echo: false
+hart <- yearly_results |> filter(city == "Hartford")
+```
+
+Keep in mind that since the 2016 data only consists of January-June results, we are not looking at a yearly measure.
+
+This drastically large of a drop within such a short time frame is difficult to make sense of without more context (see Figure 3 for 2016 results, which are only for January through June). It could very well have been for reasons unrelated to policing and possibly just an issue with data collection. Overall, I hesitate to draw too many conclusions about Hartford’s results because they do not line up very consistently with New Haven or Bridgeport’s, and within their own results there are outliers which make comparison difficult.
 
 ## Conclusion
 
-Overall, I found that search rates differed across racial groups in all three cities. Black drivers had the highest recorded search rates in Oakland, San Diego, and San Francisco. Comparing the cities also showed that Oakland had higher search rates overall. While the data shows differences in search rates, it does not explain why they occurred. Other factors surrounding each traffic stop could also have affected whether a search took place.
+I found that there was a significant disparity in search rates between Black and white drivers in the three cities we studied. The disparity was greatest in Oakland and least in Hartford with New Orleans in between.
+
+I note that these results are limited to stops that are described as vehicular. I have excluded stops described as pedestrian or other. Therefore, we cannot know why rates of searches differed by racial category. Hartford’s rates changed dramatically at certain points, which further decreases my confidence in these results. Other factors beyond racial category may have been relevant to whether it was permissible for a police officer to conduct a search given the reason for a stop.
+
+**Sources:**
+
+Pierson, E., Simoiu, C., Overgoor, J., et al. (2020). A large-scale analysis of racial disparities in police stops across the United States. *Nature Human Behaviour*.
+
+Stanford Open Policing Project. https://openpolicing.stanford.edu/data/
