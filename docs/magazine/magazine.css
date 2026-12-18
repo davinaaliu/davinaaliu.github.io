@@ -877,16 +877,16 @@ html:not(.js) .page { box-shadow: 0 10px 30px rgba(80,30,45,.25); max-width: 100
 .mini-polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 3px; text-align: center; font-family: var(--f-script); font-weight: 600; font-size: 15px; line-height: 1; }
 .o3 { left: 152px; top: 132px; }
 
-/* Cover: a deeper bubblegum pink so it stands apart from the blush backdrop */
+/* Cover: a muted dusty rose so it stands apart from the blush backdrop */
 .cover {
-  --cover-pink: #ee9fbb;
-  --cover-accent: #8c1f4f;
+  --cover-pink: #d39fac;
+  --cover-accent: #7a2a45;
   background:
-    radial-gradient(circle at 78% 46%, rgba(255, 255, 255, .28) 0 130px, transparent 131px),
-    radial-gradient(rgba(255, 255, 255, .22) 1.2px, transparent 1.6px) 0 0 / 14px 14px,
-    linear-gradient(180deg, #f2abc4 0%, var(--cover-pink) 100%);
+    radial-gradient(circle at 78% 46%, rgba(255, 255, 255, .2) 0 130px, transparent 131px),
+    radial-gradient(rgba(255, 255, 255, .14) 1.2px, transparent 1.6px) 0 0 / 14px 14px,
+    linear-gradient(180deg, #dcaeb9 0%, var(--cover-pink) 100%);
 }
 .cover .cl span, .cover .cover-tag { color: var(--ink); }
 .cover .cl-b .script, .cover .cl-big .num, .cover .cl-c b, .cover .cover-editor { color: var(--cover-accent); }
 .cover .cover-portrait { box-shadow: 10px 10px 0 var(--cover-accent), 0 12px 24px rgba(60, 30, 40, .25); }
-.cover .cover-portrait .tape { background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .9) 0 6px, rgba(140, 31, 79, .35) 6px 12px); }
+.cover .cover-portrait .tape { background: repeating-linear-gradient(45deg, rgba(255, 255, 255, .9) 0 6px, rgba(122, 42, 69, .3) 6px 12px); }
