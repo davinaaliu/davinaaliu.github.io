@@ -14,16 +14,14 @@ execute:
 
 ## Introduction
 
-I want to investigate whether Broadway shows charged higher average ticket prices during holiday weeks in the 2018–2019 season. I plan to focus on Thanksgiving, Christmas, and New Year's because these are busy travel and vacation periods in New York City.
+I am interested in learning about the ticket prices of Broadway shows in the 2018-2019 season. Specifically, I want to know if there is evidence that Broadway shows increased their prices for Thanksgiving, Christmas, and New Year’s shows. These are all prime times to visit NYC as many are in town for vacation and travelling during the holidays.
 
-I define the holiday weeks as the weeks ending November 25, December 23, December 30, 2018, and January 6, 2019. I compare these weeks with all other weeks in the season.
-
-I first explore the ticket prices in the dataset. Then, I will calculate the difference in average ticket price for each show between holiday and other weeks. Finally, I use a randomization simulation to explore whether the observed difference could be explained by chance.
+Thanksgiving, Christmas, and New Year’s weeks (weeks ending November 25, December 23, December 30, 2018 and January 6, 2019) vs. all other weeks
 
 My hypotheses are:
 
-- Null hypothesis: Within a show, the average ticket price is the same in holiday weeks and other weeks.
-- Alternative hypothesis: Within a show, the average ticket price is higher in holiday weeks than in other weeks.
+- The null hypothesis is that there is no difference in the average ticket prices within a show between weeks when a Broadway show is playing during a holiday week and other weeks.
+- Alternative hypothesis: Within a show, the average ticket price is higher in holiday weeks than in non-holiday weeks.
 
 ## The data
 
@@ -213,17 +211,17 @@ The histogram shows the average differences produced by the 1,000 simulations. T
 
 ## Conclusion
 
-In this project, I compared average Broadway ticket prices during holiday and other weeks in the 2018–19 season. I included Thanksgiving, the weeks before and after Christmas, and the week after New Year's Eve.
+In the 2018-19 season, I examined ticket price differences on Broadway for holiday weeks compared to other weeks in the fall and winter. My holiday weeks included the week of Thanksgiving, the weeks leading up to and after Christmas, and the week following New Year’s Eve.
 
-By calculating the average difference separately for each show, I accounted for the fact that different shows can have very different usual ticket prices. I then averaged these differences across shows.
+For example, some shows might generally have very expensive (or very cheap) tickets, so it’s more informative to look at the difference in each show individually before taking the average of all shows.
 
-The average holiday ticket price was $124, compared with $107 during other weeks. The average difference was $17.40.
+The average ticket price during holidays was $124, and $107 otherwise.
 
-The randomization simulation produced a p-value is less than 0.001. This describes how often a simulated average difference was at least as large as the observed difference when holiday labels were shuffled within each show.
+My p-value (which measures the fraction of runs where I got an average difference at least as big as what I actually got, assuming I randomly assigned the labels “holiday” and “other” week to each show) is <0.001. So we can reject the null hypothesis (that weeks billed as holidays don’t have higher average ticket prices) at the 5% level.
 
-Since the p-value is below 0.05, I have evidence to reject the null hypothesis. This suggests that holiday weeks were associated with higher average ticket prices in this season.
+Because the p-value is less than 0.05, I’m willing to conclude that, given the data collected this season, there’s a statistically significant positive relationship between a show being during a holiday and the show’s pricing. In other words, we can conclude that there’s a statistically significant relationship between a show’s pricing and it being a holiday when looking at this one season’s data.
 
-These results describe the recorded Broadway season. The simulation helps explore whether holiday status may be associated with higher ticket prices in the random process that produces show prices. Other factors, such as popularity, performers, and demand, can also influence ticket prices.
+The results here refer to just one particular season of interest. The (randomization) simulation performed here gives some idea about how the association between holidays and (higher) prices would look like in a world where ticket prices were randomized according to the null hypothesis, keeping other aspects influencing ticket prices (such as show popularity, casts, demand, etc.) in place.
 
 ## Sources
 
