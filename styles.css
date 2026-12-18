@@ -114,19 +114,6 @@ a:hover {
   color: #ffffff;
 }
 
-/* 6. Snug Vogue Drop Cap on First Paragraph */
-main.content p:first-of-type::first-letter,
-.about-contents p:first-of-type::first-letter {
-  font-family: 'Bodoni Moda', Georgia, serif;
-  float: none;
-  display: inline-block;
-  font-size: 2.35rem;
-  line-height: 1;
-  margin-right: 1px;
-  color: #9e1b24;
-  font-weight: 700;
-}
-
 /* 7. Pastel Zine Scrapbook Callout Cards */
 blockquote, .callout {
   background-color: #f6eaee;
