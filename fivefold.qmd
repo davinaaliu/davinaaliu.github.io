@@ -1,0 +1,16 @@
+---
+title: "Fivefold"
+format: html
+---
+
+Designed with 3 other team members from the 5C Product Space club, we created a website called Fivefold that helps students at the 5 Claremont Colleges plan out their next semester. Students input their major, year, course preferences, career goals, etc. and Fivefold generates a personalized schedule (with a link to the RateMyProfessor website for each class) and two other backup schedule options.
+
+[Open Website ↗](https://fivefold-eight.vercel.app/){.btn .btn-primary target="_blank"}
+
+<iframe 
+  src="https://fivefold-eight.vercel.app/" 
+  width="100%" 
+  height="1000px" 
+  style="border: 1px solid #e0e0e0; border-radius: 10px; margin-top: 1rem;"
+  title="Fivefold">
+</iframe>

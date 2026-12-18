@@ -1,0 +1,16 @@
+---
+title: "GelDoctor"
+format: html
+---
+
+Built with 5 other team members from P-ai across the 5 Claremont Colleges, we created a web app called GelDoctor that automates agarose gel electrophoresis analysis and troubleshooting for biology labs. Users upload a gel photo and enter their ladder and target size, and GelDoctor combines a custom-trained YOLOv8-Nano vision model with semi-logarithmic sizing math and lab SOPs to measure exact DNA fragment sizes, issue an automated PASS/FAIL verdict, and generate plain-English troubleshooting steps (plus a downloadable 1-page action plan).
+
+[Open Website ↗](https://geldoctor-web.onrender.com/){.btn .btn-primary target="_blank"}
+
+<iframe 
+  src="https://geldoctor-web.onrender.com/" 
+  width="100%" 
+  height="1000px" 
+  style="border: 1px solid #e0e0e0; border-radius: 10px; margin-top: 1rem;"
+  title="GelDoctor">
+</iframe>

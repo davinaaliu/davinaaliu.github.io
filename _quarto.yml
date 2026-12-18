@@ -32,9 +32,9 @@ website:
           - text: Wardrobe Studio
             href: wardrobestudio.qmd
           - text: Fivefold
-            href: https://fivefold-eight.vercel.app/
+            href: fivefold.qmd
           - text: GelDoctor
-            href: https://geldoctor-web.onrender.com/
+            href: GelDoctor.qmd
     
 
 format:

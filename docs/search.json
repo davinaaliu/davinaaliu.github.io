@@ -418,5 +418,19 @@
     "title": "Wardrobe Studio",
     "section": "",
     "text": "An interactive digital wardrobe with the option to integrate an AI stylist that helps users organize their closet and generate outfit ideas. Users add photos of clothes, makeup, and accessories to their virtual wardrobe and can play around with outfit combinations. Built through prompting Claude, using Claude Code, and Netlify.\nOpen Full App ↗"
+  },
+  {
+    "objectID": "fivefold.html",
+    "href": "fivefold.html",
+    "title": "Fivefold",
+    "section": "",
+    "text": "Designed with 3 other team members from the 5C Product Space club, we created a website called Fivefold that helps students at the 5 Claremont Colleges plan out their next semester. Students input their major, year, course preferences, career goals, etc. and Fivefold generates a personalized schedule (with a link to the RateMyProfessor website for each class) and two other backup schedule options.\nOpen Website ↗"
+  },
+  {
+    "objectID": "GelDoctor.html",
+    "href": "GelDoctor.html",
+    "title": "GelDoctor",
+    "section": "",
+    "text": "Built with 5 other team members from P-ai across the 5 Claremont Colleges, we created a web app called GelDoctor that automates agarose gel electrophoresis analysis and troubleshooting for biology labs. Users upload a gel photo and enter their ladder and target size, and GelDoctor combines a custom-trained YOLOv8-Nano vision model with semi-logarithmic sizing math and lab SOPs to measure exact DNA fragment sizes, issue an automated PASS/FAIL verdict, and generate plain-English troubleshooting steps (plus a downloadable 1-page action plan).\nOpen Website ↗"
   }
 ]

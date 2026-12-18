@@ -12,5 +12,5 @@ An interactive digital wardrobe with the option to integrate an AI stylist that 
   width="100%" 
   height="750px" 
   style="border: 1px solid #e0e0e0; border-radius: 10px; margin-top: 1rem;"
-  title="Wardrobe Studio Web App">
+  title="Wardrobe Studio">
 </iframe>
