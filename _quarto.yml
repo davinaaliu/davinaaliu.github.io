@@ -24,6 +24,9 @@ website:
             href: stanfordopenpolicing.qmd
       - text: Website Presentation
         href: presentation.qmd
+      - text: Resume
+        href: Davina-Liu-Resume.pdf
+        target: _blank
     
 
 format:
