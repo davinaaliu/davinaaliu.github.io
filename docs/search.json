@@ -432,5 +432,12 @@
     "title": "GelDoctor",
     "section": "",
     "text": "Built with 5 other team members from P-ai across the 5 Claremont Colleges, we created a web app called GelDoctor that automates agarose gel electrophoresis analysis and troubleshooting for biology labs. Users upload a gel photo and enter their ladder and target size, and GelDoctor combines a custom-trained YOLOv8-Nano vision model with semi-logarithmic sizing math and lab SOPs to measure exact DNA fragment sizes, issue an automated PASS/FAIL verdict, and generate plain-English troubleshooting steps (plus a downloadable 1-page action plan).\nOpen Website ↗"
+  },
+  {
+    "objectID": "index.html#lets-connect",
+    "href": "index.html#lets-connect",
+    "title": "Davina Liu",
+    "section": "Let’s Connect",
+    "text": "Let’s Connect\nI’d love to hear from you! Have a question or just want to say hello? Send me a message.\n\nYour Name \nYour Email \nYour Message\n\nSend Message"
   }
 ]
