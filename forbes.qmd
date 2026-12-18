@@ -1,5 +1,5 @@
 ---
-title: "Forbes"
+title: "When "Anonymous" Data Isn't: The Netflix Prize Privacy Case"
 author: Davina Liu
 date: November 24, 2026
 format:
@@ -11,6 +11,16 @@ execute:
   warning: false
   message: false
 ---
+
+## At a glance
+
+**The case:** In 2006, Netflix released about 500,000 subscribers' movie ratings for a public contest, with names removed. Researchers later showed that people could still be identified from just a few ratings.
+
+**My question:** How far should the benefits of open data and public competitions outweigh the privacy of the people behind the data?
+
+**My answer in short:** Removing names gave the data the appearance of safety without the substance. Subscribers carried the risk and had no say, so data releases need real privacy testing, not just deleted names.
+
+**Sources:** Narayanan & Shmatikov (2008) and Leetaru (2016).
 
 ## The scenario
 
@@ -24,15 +34,15 @@ The ethical dilemma is that Netflix made the private viewing histories of hundre
 
 **Is the data identifiable, and is anonymity guaranteed?**
 
-Anonymity was not guaranteed, and the reason is structural. Netflix's data are sparse and high-dimensional, meaning there are so many possible movies that any one person's pattern of ratings works much like a fingerprint. Narayanan and Shmatikov argue that standard protections such as k-anonymity break down on data of this kind, and that their method still works when the data have been perturbed, when only a subset has been released, or when the attacker's background knowledge contains errors (Narayanan & Shmatikov, 2008). They also stress that their analysis relied only on public data, without access to Netflix's internal records (Narayanan & Shmatikov, 2008). Leetaru's contribution is to show that Netflix was no isolated slip. Dataset after dataset was released as anonymous and later re-identified, which points to a flaw in the method and not merely in one company's execution (Leetaru, 2016). Removing the names gave the data the appearance of safety without the substance.
+Anonymity was not guaranteed, and the reason is structural. Netflix's data are sparse and high-dimensional, meaning there are so many possible movies that any one person's pattern of ratings works much like a fingerprint. Narayanan and Shmatikov argue that standard protections such as k-anonymity break down on data of this kind (Narayanan & Shmatikov, 2008). The algorithm they built is designed to keep working even if the released records were slightly changed, if only a sample of the records was released, and if the attacker's background knowledge has some mistakes (Narayanan & Shmatikov, 2008). These are claims about their method, not a description of what Netflix did. They matter because Netflix's FAQ told contestants that the data had been perturbed and that only a small sample was included. When the authors compared the dataset with the rating histories of two people they knew, only 1 of 306 ratings and 5 of 229 ratings had been changed, which is too little noise to stop their algorithm (Narayanan & Shmatikov, 2008). Only about one-eighth of subscribers were released, but their algorithm can also tell when a person's record is not in the sample, so the sampling did not stop the attack from working (Narayanan & Shmatikov, 2008). They also stress that their analysis relied only on public data, without access to Netflix's internal records (Narayanan & Shmatikov, 2008). Leetaru's contribution is to show that Netflix was no isolated slip. Dataset after dataset was released as anonymous and later re-identified, which points to a flaw in the method and not merely in one company's execution (Leetaru, 2016). Removing the names gave the data the appearance of safety without the substance.
 
 **What was the consent structure, and can anyone consent to uses that have not been foreseen?**
 
-Neither of my sources describes how subscribers were asked for permission, and I did not review Netflix's privacy policy, so I cannot say what they actually agreed to. My own reading is that people rated movies in order to use a service, not to take part in a public data mining contest. Even if a policy had mentioned research, meaningful consent would have been hard to give. A subscriber could not have known that a few ratings, combined with a public site like IMDb, might single them out, because that kind of attack was not well understood when the data were released. Leetaru's examples suggest this has happened repeatedly (Leetaru, 2016). It is difficult to agree to a risk that no one has yet discovered.
+Narayanan and Shmatikov quote the Netflix Prize FAQ, which told contestants that no customer information in the dataset needed to be kept private, because identifying information had been removed and this followed Netflix's privacy policy. They also quote the policy itself. It defined personal information as things like a name, address, email, payment method, and phone number, and it said Netflix could share movie ratings and other non-personal information about customers on an anonymous basis (Narayanan & Shmatikov, 2008). So the consent subscribers gave was a general privacy policy that treated ratings as non-personal once the names were removed. I did not find any point where subscribers were asked about a public data mining contest. I only read the policy as the authors quoted it in 2006, not Netflix's original page, so I cannot say more about what subscribers actually saw. Narayanan and Shmatikov argue that dividing information into personal and non-personal is a false dichotomy, and they say Netflix may have broken its own policy (Narayanan & Shmatikov, 2008). My own reading is that people rated movies in order to use a service, and even a policy like this could not give meaningful consent to a risk that no one had discovered yet. Leetaru's examples suggest this has happened repeatedly (Leetaru, 2016).
 
 **Is the data being used in ways the original collection never intended?**
 
-Yes, and in more than one way. The ratings were created so that Netflix could recommend movies to the person who made them. Netflix then turned them into a public research benchmark, and the re-identification work turned them into a demonstration of a privacy attack. An early version of Narayanan and Shmatikov's paper also raises a more pointed possibility: a contestant could look up someone's public IMDb ratings, find the matching Netflix record, and use that person's known ratings to predict the rest more accurately (Narayanan & Shmatikov, 2008). The data were meant to help competitors improve an algorithm, yet the way they were released also made it possible to connect real identities to private viewing habits.
+Yes, and in more than one way. The ratings were created so that Netflix could recommend movies to the person who made them. Netflix then turned them into a public research benchmark, and the re-identification work turned them into a demonstration of a privacy attack. The paper also describes a risk specific to the contest. Netflix kept some ratings secret as a test set to score the contestants' predictions. Narayanan and Shmatikov note that identifying subscribers could let someone learn their true ratings for some of those secret entries, which would let a contestant train a model on the test data (Narayanan & Shmatikov, 2008). They stress that this would not be an immediate way to win, since contestants had to submit their algorithm, and each subscriber contributes at most 9 test entries (Narayanan & Shmatikov, 2008). I treat this as a possible misuse and not as something they showed happened. The data were meant to help competitors improve an algorithm, yet the way they were released also made it possible to connect real identities to private viewing habits.
 
 **What was the permission structure, and were the data made public?**
 
@@ -45,6 +55,16 @@ Netflix benefited the most. A public contest was an inexpensive way to put thous
 The subscribers were the ones left exposed. They supplied the data, had little say over how it was shared, and carried the risk. Viewing and rating histories can say a great deal about a person, and Narayanan and Shmatikov specifically mention political preferences and other sensitive information (Narayanan & Shmatikov, 2008). The people with the most to lose from this sort of exposure are those whose private preferences could be used against them, which is a familiar concern in discussions of surveillance and minoritized groups. My sources do not document harm to any particular individual, so I raise this as a risk and not as an established outcome.
 
 The *Data Feminism* questions in the assignment ask who benefits, who is harmed, and whose priorities become products. Profit is the clearest motive here, because Netflix wanted a better product and cheaper research. I would not describe the release as deliberate surveillance, since nothing in my sources suggests Netflix meant to expose anyone. The case does reveal a gap in power, though. Netflix decided how the data would be released and what "anonymous" would mean, the people in the data were never consulted, and it took outside researchers to show what was at stake. Leetaru argues that the data science community needs to spend more time thinking about how to release data safely (Leetaru, 2016). Netflix is a good illustration of why: the party holding the data held the power, and the people the data described bore the cost of a flawed design.
+
+## Takeaways
+
+This case changed how I think about working with data about people, and there are three habits I want to carry into my own projects.
+
+**I won't treat deleting names as anonymization.** Netflix removed names, and a handful of ratings was still enough to identify people. Before sharing or publishing any dataset about people, I want to ask what someone could learn by combining it with other public data.
+
+**I'll check what a privacy protection actually does.** Netflix told contestants that the data had been perturbed, but Narayanan and Shmatikov tested it and found very little had changed. A claim that data is protected is not the same as evidence that it is.
+
+**I'll ask who carries the risk.** The people who benefit from a dataset are not always the people it describes. When I build something with personal data, I want to ask who is exposed if it goes wrong and whether they ever had a say.
 
 ## References
 
