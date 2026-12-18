@@ -1,1 +1,147 @@
 /* css styles */
+
+/* Import Vogue Masthead, Italic Editorial & Clean Sans Fonts */
+@import url('https://googleapis.com');
+
+/* 1. Soft Blush-Pink Backdrop (Moodboards 1 & 3) */
+body {
+  background-color: #f3e1e6;
+  color: #1c1a19;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+/* 2. Vogue Masthead H1 + Editorial H2 + Italic Zine Subheadings */
+h1, .title {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-weight: 700;
+  font-size: 2.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  color: #141312;
+}
+
+h2 {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-weight: 600;
+  font-size: 1.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #141312;
+  border-top: 1.5px solid #141312;
+  border-bottom: 1px solid #d5c7c2;
+  padding: 0.45rem 0;
+  margin-top: 2.4rem;
+}
+
+h3, h4 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.45rem;
+  color: #5e7856; /* Matcha sage subheadings */
+  margin-top: 1.5rem;
+}
+
+/* 3. Warm Ivory Magazine Page Spread (Moodboard 2) */
+main.content {
+  background-color: #fcfaf7;
+  padding: 3rem 3.25rem;
+  border: 1px solid #dfd2d6;
+  box-shadow: 0 12px 32px rgba(25, 18, 20, 0.06);
+  margin-top: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+/* 4. Minimalist Masthead Top Navbar */
+.navbar {
+  background-color: #fcfaf7 !important;
+  border-bottom: 1.5px solid #141312;
+}
+
+.navbar-brand {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #141312 !important;
+}
+
+.navbar-nav .nav-link {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #1c1a19 !important;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #9e1b24 !important; /* Editorial crimson hover */
+}
+
+/* 5. Matcha-Sage, Noir Black & Crimson Accents */
+a {
+  color: #5e7856;
+  text-decoration: underline;
+  text-decoration-color: #c9a7b0;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: #9e1b24;
+}
+
+.btn-primary {
+  background-color: #141312;
+  border-color: #141312;
+  color: #fcfaf7;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  border-radius: 2px;
+  padding: 0.6rem 1.3rem;
+}
+
+.btn-primary:hover {
+  background-color: #6b8761;
+  border-color: #6b8761;
+  color: #ffffff;
+}
+
+/* 6. Snug Vogue Drop Cap on First Paragraph */
+main.content p:first-of-type::first-letter,
+.about-contents p:first-of-type::first-letter {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  float: none;
+  display: inline-block;
+  font-size: 2.35rem;
+  line-height: 1;
+  margin-right: 1px;
+  color: #9e1b24;
+  font-weight: 700;
+}
+
+/* 7. Pastel Zine Scrapbook Callout Cards */
+blockquote, .callout {
+  background-color: #f6eaee;
+  border-left: 3px solid #6b8761;
+  padding: 1rem 1.4rem;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: #242120;
+}
+
+/* 8. Polaroid / Magazine Cutout Image Frames (Excludes circular about avatar) */
+main.content img:not(.about-image) {
+  background-color: #ffffff;
+  padding: 6px;
+  border: 1px solid #dfd7d2;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
