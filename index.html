@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DAVINA — The Data Issue | Davina Liu</title>
+<meta name="description" content="Davina Liu's portfolio as an interactive magazine: data stories told in R, projects built across the Claremont Colleges, and a letters page.">
+<meta name="theme-color" content="#efd3d7">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=DM+Mono:wght@400;500&family=Caveat:wght@500..700&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="magazine/magazine.css">
+</head>
+<body>
+
+<header class="chrome-top">
+  <a class="brand" href="#p0" data-goto="0">Davina</a>
+  <nav class="top-links" aria-label="Quick links">
+    <button type="button" data-goto="1">Contents</button>
+    <button type="button" data-goto="5">Data stories</button>
+    <button type="button" data-goto="13">Projects</button>
+    <button type="button" data-goto="16">Contact</button>
+    <a href="Davina-Liu-Resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+  </nav>
+</header>
+
+<main class="stage" aria-label="Magazine">
+  <div class="viewport">
+    <div class="scaler">
+      <div class="book" id="book">
+
+<!-- ============ 00 COVER ============ -->
+<section class="page cover" data-title="Cover" data-nofolio>
+  <div class="cover-top"><span>Vol. 02</span><span>The Data Issue</span><span>Winter 2026</span></div>
+  <h1 class="masthead">DAVINA</h1>
+  <p class="cover-tag">Applied math &middot; Data science &middot; Pomona College</p>
+
+  <figure class="cover-portrait">
+    <span class="tape" aria-hidden="true"></span>
+    <img src="magazine/img/davina-cover.jpg" alt="Portrait of Davina Liu smiling against a lavender studio backdrop" decoding="async">
+  </figure>
+  <p class="cover-editor script" aria-hidden="true">the editor!</p>
+  <div class="cover-sticker" aria-hidden="true"><span>flip<br>through</span></div>
+
+  <div class="cover-lines">
+    <div class="cl cl-a">
+      <b>Do longer albums score higher?</b>
+      <span>A Taylor Swift investigation</span>
+    </div>
+    <div class="cl cl-b">
+      <em class="script">She's obsessed!</em>
+      <span>9 things on her desk right now</span>
+    </div>
+    <div class="cl cl-big">
+      <span class="num">6</span>
+      <span class="lbl">stories<br>told in R</span>
+    </div>
+    <div class="cl cl-c">
+      <b>When anonymous isn't</b>
+      <span>The Netflix Prize, revisited</span>
+    </div>
+  </div>
+
+  <div class="cover-band">
+    <p><b>+ Inside my tote</b> 3 projects built at the 5Cs</p>
+    <div class="barcode" aria-hidden="true"><i></i><small>0 26 1218 DL</small></div>
+  </div>
+</section>
+
+<!-- ============ 01 CONTENTS ============ -->
+<section class="page contents" data-title="Contents">
+  <p class="kicker">In this issue</p>
+  <h2 class="contents-title">Contents</h2>
+  <div class="toc">
+    <div class="toc-group">
+      <h3>Up front</h3>
+      <button type="button" data-goto="2"><span class="n">02</span><span class="t">From the Editor</span><span class="d">Hi, I'm Davina</span></button>
+      <button type="button" data-goto="3"><span class="n">03</span><span class="t">Who Is This Girl?</span><span class="d">The fact file</span></button>
+      <button type="button" data-goto="4"><span class="n">04</span><span class="t">She's Obsessed!</span><span class="d">Nine things on the desk</span></button>
+    </div>
+    <div class="toc-group">
+      <h3>The Data Issue</h3>
+      <button type="button" data-goto="6"><span class="n">06</span><span class="t">The Long Play</span><span class="d">Taylor Swift albums</span></button>
+      <button type="button" data-goto="7"><span class="n">07</span><span class="t">The One With All the Dialogue</span><span class="d">Friends</span></button>
+      <button type="button" data-goto="8"><span class="n">08</span><span class="t">A Study in Dashes</span><span class="d">Emily Dickinson</span></button>
+      <button type="button" data-goto="9"><span class="n">09</span><span class="t">The Holiday Markup</span><span class="d">Broadway tickets</span></button>
+      <button type="button" data-goto="10"><span class="n">10</span><span class="t">Who Gets Searched?</span><span class="d">Traffic stops</span></button>
+      <button type="button" data-goto="11"><span class="n">11</span><span class="t">The Data Times</span><span class="d">The Netflix Prize</span></button>
+    </div>
+    <div class="toc-group">
+      <h3>Projects &amp; back of book</h3>
+      <button type="button" data-goto="13"><span class="n">13</span><span class="t">Inside My Tote</span><span class="d">Three builds</span></button>
+      <button type="button" data-goto="15"><span class="n">15</span><span class="t">Behind the Issue</span><span class="d">The makeover</span></button>
+      <button type="button" data-goto="16"><span class="n">16</span><span class="t">Letters to the Editor</span><span class="d">Say hello</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 EDITOR'S LETTER ============ -->
+<section class="page editor" data-title="From the Editor">
+  <p class="kicker">Editor's letter</p>
+  <h2 class="ed-title">Hi, I'm <em>Davina.</em></h2>
+  <figure class="polaroid ed-photo">
+    <span class="tape" aria-hidden="true"></span>
+    <img src="magazine/img/davina-editor.jpg" alt="Davina Liu smiling outdoors in a white sundress, with sunlit green leaves behind her" decoding="async">
+    <figcaption>the editor</figcaption>
+  </figure>
+  <div class="ed-body">
+    <p class="dropcap">My name is Davina Liu and I'm a sophomore at Pomona College, studying applied math with a minor in data science.</p>
+    <p>When I'm not wrangling a dataset in R, I'm writing fiction and poetry, journaling and scrapbooking, or playing the piano. So when it came time to redo my website, I made it the way I make my journals: a little collage, a little cut-and-paste, everything in its place.</p>
+    <p>This issue holds six data stories, three things I built with friends across the Claremont Colleges, and the story of how this site got its makeover. Take your time. If anything makes you want to say hello, the letters page is at the back.</p>
+  </div>
+  <div class="signoff">
+    <span class="script">Davina</span>
+    <small>Davina Liu, Editor-in-Chief</small>
+  </div>
+</section>
+
+<!-- ============ 03 WHO IS THIS GIRL ============ -->
+<section class="page who" data-title="Who Is This Girl?">
+  <h2 class="who-title">Who is <span class="script">this girl?</span></h2>
+  <div class="idcard">
+    <div class="idcard-head"><span>Fact file</span><span>No. 0617</span></div>
+    <dl>
+      <div><dt>Name</dt><dd>Davina Liu</dd></div>
+      <div><dt>School</dt><dd>Pomona College, Claremont CA</dd></div>
+      <div><dt>Year</dt><dd>Sophomore</dd></div>
+      <div><dt>Major</dt><dd>Applied Mathematics</dd></div>
+      <div><dt>Minor</dt><dd>Data Science</dd></div>
+      <div><dt>Fluent in</dt><dd>R, the tidyverse, Quarto, HTML &amp; CSS</dd></div>
+      <div><dt>After hours</dt><dd>Fiction, poetry, journaling, piano</dd></div>
+      <div><dt>Clubs</dt><dd>5C Product Space, P-ai</dd></div>
+    </dl>
+  </div>
+  <p class="who-note">Want the long version? Everything's on one page.</p>
+  <div class="tags">
+    <a class="tag tag-ink" href="Davina-Liu-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF) ↗</a>
+    <a class="tag" href="https://www.linkedin.com/in/davinaliu06/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="tag" href="https://github.com/davinaaliu/davinaaliu.github.io" target="_blank" rel="noopener">GitHub ↗</a>
+    <a class="tag tag-rose" href="mailto:davinaaliu555@gmail.com">Email</a>
+  </div>
+  <svg class="who-heart" viewBox="0 0 40 36" aria-hidden="true"><path d="M20 34 C5 22 0 15 3 8 C6 1 15 1 20 9 C25 1 34 1 37 8 C40 15 35 22 20 34Z"/></svg>
+</section>
+
+<!-- ============ 04 SHE'S OBSESSED ============ -->
+<section class="page obsessed" data-title="She's Obsessed!">
+  <h2 class="obs-title script">She's Obsessed!</h2>
+
+  <div class="obj o1"><span class="no">01.</span>
+    <svg viewBox="0 0 160 40" class="pen" aria-label="Fountain pen"><rect x="18" y="12" width="96" height="16" rx="8" fill="#1e1a1b"/><rect x="72" y="11" width="8" height="18" fill="#c9a76b"/><path d="M114 14 L148 20 L114 26 Z" fill="#c9a76b"/><line x1="122" y1="20" x2="146" y2="20" stroke="#1e1a1b" stroke-width="1"/><rect x="10" y="15" width="12" height="10" rx="4" fill="#1e1a1b"/><rect x="30" y="9" width="40" height="4" rx="2" fill="#c9a76b"/></svg>
+  </div>
+
+  <div class="obj o2"><span class="no">02.</span>
+    <div class="notebook" role="img" aria-label="Journal"><span class="nb-label">dear diary,</span></div>
+  </div>
+
+  <div class="obj o3"><span class="no">03.</span>
+    <figure class="mini-polaroid"><span class="washi" aria-hidden="true"></span><img src="magazine/img/obsessed-concert.jpg" alt="Davina at a concert, smiling and holding up a digital camera, with the stage lights behind her" decoding="async"><figcaption>memory keeping</figcaption></figure>
+  </div>
+
+  <div class="obj o4"><span class="no">04.</span>
+    <div class="keys" role="img" aria-label="Piano keys"></div>
+  </div>
+
+  <div class="obj o5"><span class="no">05.</span>
+    <svg viewBox="0 0 100 110" class="hex" aria-label="R sticker"><path d="M50 3 L95 29 L95 81 L50 107 L5 81 L5 29 Z" fill="#b9c79a" stroke="#5e7856" stroke-width="5"/><text x="50" y="72" text-anchor="middle" font-family="Bodoni Moda, serif" font-weight="800" font-size="52" fill="#1e1a1b">R</text><text x="50" y="90" text-anchor="middle" font-family="DM Mono, monospace" font-size="8" fill="#1e1a1b">tidyverse</text></svg>
+  </div>
+
+  <div class="obj o6"><span class="no">06.</span>
+    <div class="vinyl" role="img" aria-label="Vinyl record"><i></i></div>
+  </div>
+
+  <div class="obj o7"><span class="no">07.</span>
+    <div class="ticket" role="img" aria-label="Broadway ticket"><span>Admit one</span><b>Row F, seat 12</b><small>Holiday week</small></div>
+  </div>
+
+  <div class="obj o8"><span class="no">08.</span>
+    <p class="dashquote">"Hope" is the thing with feathers <span>&mdash;</span></p>
+  </div>
+
+  <div class="obj o9"><span class="no">09.</span>
+    <div class="script-page" role="img" aria-label="Sitcom script page"><b>INT. COFFEE HOUSE &ndash; DAY</b><i></i><i></i><i></i><i class="short"></i></div>
+  </div>
+
+  <p class="obs-caption">01. Poetry 02. Journaling 03. Scrapbooking 04. The piano 05. R &amp; the tidyverse 06. Taylor's whole discography 07. Broadway 08. Emily Dickinson's dashes 09. Sitcom transcripts</p>
+</section>
+
+<!-- ============ 05 DATA ISSUE OPENER ============ -->
+<section class="page opener" data-title="The Data Issue">
+  <div class="sketches" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <p class="opener-kicker">Section two</p>
+  <h2 class="opener-title"><span>The</span><span>Data</span><span>Issue</span></h2>
+  <p class="opener-script script">six stories, told in R</p>
+  <p class="opener-dek">Album lengths, sitcom scripts, a poet's punctuation, holiday ticket prices, a privacy scandal and a hard look at traffic stops. Every chart here was made with ggplot2.</p>
+</section>
+
+<!-- ============ 06 TAYLOR SWIFT ============ -->
+<section class="page story taylor" data-title="The Long Play">
+  <p class="kicker"><span class="pill">No. 01</span> Music</p>
+  <h2 class="story-title">The Long<br><em>Play</em></h2>
+  <p class="dek">Do longer Taylor Swift albums get higher ratings? I counted every track to find out.</p>
+  <div class="t-row">
+  <div class="statline vertical">
+    <div><b>10</b><span>albums</span></div>
+    <div><b>15&ndash;30</b><span>tracks each</span></div>
+    <div><b>Slight +</b><span>correlation</span></div>
+  </div>
+  <figure class="clip clip-r">
+    <span class="tape" aria-hidden="true"></span>
+    <img src="magazine/img/taylor-scatter.jpg" alt="Scatterplot of number of songs on each Taylor Swift album against album rating, with an upward trend line" decoding="async">
+    <figcaption>Songs per album vs. user score. Source: TidyTuesday, Oct 17 2023.</figcaption>
+  </figure>
+  </div>
+  <div class="cols">
+    <p>Some of her albums have fewer than twenty tracks; others run past thirty. Using TidyTuesday's Taylor Swift data, I counted the songs on each album and set that against its user score.</p>
+    <p>The trend line climbs, so there is a slight positive correlation. But plenty of shorter albums still rate highly. Track count is one small piece; the music itself, release timing and plain taste do most of the work.</p>
+  </div>
+  <a class="readmore" href="taylorswift.html">Read the full story &rarr;</a>
+</section>
+
+<!-- ============ 07 FRIENDS ============ -->
+<section class="page story friends" data-title="The One With All the Dialogue">
+  <p class="kicker"><span class="pill">No. 02</span> Television</p>
+  <h2 class="story-title small">The One With All the <em>Dialogue</em></h2>
+  <p class="dek">When the six main characters talk more, does the episode score better on IMDb?</p>
+  <div class="f-row">
+  <figure class="clip clip-l">
+    <span class="tape" aria-hidden="true"></span>
+    <img src="magazine/img/friends-main.jpg" alt="Six small scatterplots, one per main Friends character, of transcript entries against IMDb rating, each with a slightly rising trend line" decoding="async">
+    <figcaption>Transcript entries vs. IMDb rating, per character. Source: TidyTuesday, Sept 8 2020.</figcaption>
+  </figure>
+  <div class="f-side">
+    <div class="stamp" aria-hidden="true">Verdict:<br>weak ties</div>
+    <p>Six panels, one per character. Every trend line tilts up, just barely.</p>
+  </div>
+  </div>
+  <div class="cols">
+    <p>All six main characters show a weak positive link between how many lines they get and the episode's rating. Episodes where more of the talking goes to other characters rate slightly lower.</p>
+    <p>Both links are weak. Storylines, jokes and who turns up matter far more than who has the most to say.</p>
+  </div>
+  <a class="readmore" href="friends.html">Read the full story &rarr;</a>
+</section>
+
+<!-- ============ 08 DICKINSON ============ -->
+<section class="page story dickinson" data-title="A Study in Dashes">
+  <p class="kicker"><span class="pill">No. 03</span> Poetry</p>
+  <h2 class="story-title">A Study in <em>Dashes</em></h2>
+  <p class="dek">Emily Dickinson is famous for her dashes. Across her three posthumous collections, the comma still wins.</p>
+  <div class="bigdash" aria-hidden="true">&mdash;</div>
+  <figure class="clip clip-r">
+    <span class="tape" aria-hidden="true"></span>
+    <img src="magazine/img/dickinson-punct.jpg" alt="Grouped bar chart of commas, dashes, exclamations, periods, questions and semicolons per 100 lines across Dickinson's three series; commas are by far the most common" decoding="async">
+    <figcaption>Punctuation per 100 lines, Series 1&ndash;3.</figcaption>
+  </figure>
+  <div class="cols">
+    <p>Commas lead, then periods. Dashes come in at 3.7 per 100 lines in Series 1 and 5.9 in Series 3. No single word reliably comes before a dash-ended line, though "There" shows up most.</p>
+    <p>These collections were put together after her death from drafts, so the patterns may say more about her editors than about Dickinson herself.</p>
+  </div>
+  <a class="readmore" href="dickinsonpoems.html">Read the full story &rarr;</a>
+</section>
+
+<!-- ============ 09 BROADWAY ============ -->
+<section class="page story broadway" data-title="The Holiday Markup">
+  <p class="kicker"><span class="pill">No. 04</span> Theatre</p>
+  <h2 class="story-title">The Holiday <em>Markup</em></h2>
+  <p class="dek">Are Broadway tickets pricier on holiday weeks? The 2018&ndash;19 season says yes.</p>
+  <div class="stubs">
+    <div class="stub rose"><small>Holiday weeks</small><b>$124</b><span>avg. ticket</span></div>
+    <div class="stub"><small>Other weeks</small><b>$107</b><span>avg. ticket</span></div>
+    <div class="stub ink"><small>p-value</small><b>&lt;0.001</b><span>randomization test</span></div>
+  </div>
+  <div class="b-row">
+  <figure class="clip clip-l">
+    <span class="tape" aria-hidden="true"></span>
+    <img src="magazine/img/broadway-box.jpg" alt="Boxplots of average ticket price for holiday weeks versus other weeks in the 2018-19 Broadway season; the holiday median is higher" decoding="async">
+    <figcaption>One show, one week per point. Source: Playbill via TidyTuesday.</figcaption>
+  </figure>
+  <div class="b-text">
+    <p>I compared Thanksgiving, the Christmas weeks and the week after New Year's with the rest of fall and winter, show by show.</p>
+    <p>A randomization test shuffled the "holiday" labels thousands of times. A gap this big almost never showed up by chance.</p>
+  </div>
+  </div>
+  <a class="readmore" href="broadwaymusicals.html">Read the full story &rarr;</a>
+</section>
+
+<!-- ============ 10 STANFORD POLICING ============ -->
+<section class="page story policing" data-title="Who Gets Searched?">
+  <p class="kicker"><span class="pill">No. 05</span> Justice</p>
+  <h2 class="story-title">Who Gets <em>Searched?</em></h2>
+  <p class="dek">Search rates for Black and white drivers in three cities, from the Stanford Open Policing Project.</p>
+  <figure class="clip clip-r">
+    <span class="tape" aria-hidden="true"></span>
+    <img src="magazine/img/policing-yearly.jpg" alt="Line chart of yearly traffic stop search rates from 2014 to 2016 for Hartford, New Orleans and Oakland" decoding="async">
+    <figcaption>Yearly traffic-stop search rates, 2014&ndash;2016.</figcaption>
+  </figure>
+  <ol class="cities">
+    <li><b>Oakland</b><span>largest gap</span></li>
+    <li><b>New Orleans</b><span>in between</span></li>
+    <li><b>Hartford</b><span>smallest gap</span></li>
+  </ol>
+  <div class="cols">
+    <p>All three cities showed a significant gap between how often Black and white drivers were searched.</p>
+    <p>The study only covers vehicle stops, and Hartford's rates swing sharply from year to year, so it can't tell us <em>why</em> the rates differ.</p>
+  </div>
+  <a class="readmore" href="stanfordopenpolicing.html">Read the full story &rarr;</a>
+</section>
+
+<!-- ============ 11 DATA TIMES (left) ============ -->
+<section class="page times" data-title="The Data Times">
+  <div class="times-mast">
+    <div class="times-meta"><span>Vol. II</span><span>Data Ethics Edition</span><span>Winter 2026</span></div>
+    <h2 class="times-name">The Data Times</h2>
+    <div class="times-rule"></div>
+  </div>
+  <h3 class="times-head">When Anonymous Isn't</h3>
+  <p class="times-sub">In 2006 Netflix shared 500,000 subscribers' movie ratings for a contest, names removed. Researchers still worked out who people were.</p>
+  <div class="times-grid">
+    <div class="times-col">
+      <p><b>The case.</b> Netflix released the ratings with identifiers stripped out. Privacy researchers re-identified people from only a few of their ratings.</p>
+      <p><b>My question.</b> Can the benefits of sharing data, through contests for example, outweigh the privacy of the people in it?</p>
+      <p><b>My answer.</b> Removing user IDs doesn't make data safe. Companies often skip real privacy protection before a release, which is exactly what data protection rules ask for.</p>
+    </div>
+    <figure class="dots">
+      <div class="dotfield" aria-hidden="true"><i style="--x:22%;--y:30%"></i><i style="--x:64%;--y:18%"></i><i style="--x:41%;--y:66%"></i><i style="--x:80%;--y:74%"></i><i style="--x:12%;--y:84%"></i></div>
+      <figcaption>Each dot: about 1,000 subscribers. Names removed, ratings and dates left in. A few ratings were enough to pick someone out.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 12 DATA TIMES (right, dark) ============ -->
+<section class="page times-dark" data-title="What I'd Do Differently">
+  <p class="kicker light">The takeaways</p>
+  <h2 class="td-title">What I'd do <em>differently</em></h2>
+  <ol class="td-list">
+    <li><b>Don't trust "anonymous."</b> Taking names out isn't enough. Ask what outside data could be linked back to the people in yours.</li>
+    <li><b>Think about who could be hurt.</b> Before touching data about people, picture the harm if something goes wrong.</li>
+    <li><b>Give people a say.</b> The people in a dataset should get a say in how it's shared. Once it's out and copied, it can't be taken back.</li>
+  </ol>
+  <p class="td-quote script">privacy is a practice, not a label.</p>
+  <a class="readmore light" href="forbes.html">Read the full case study &rarr;</a>
+</section>
+
+<!-- ============ 13 INSIDE MY TOTE ============ -->
+<section class="page tote" data-title="Inside My Tote">
+  <h2 class="tote-title"><span class="script">Inside</span><span class="caps">My Tote</span></h2>
+  <p class="tote-dek">You can tell a lot about someone from what they carry. Here's a peek at three projects I built with friends across the Claremont Colleges.</p>
+  <div class="flatlay" aria-hidden="true">
+    <div class="bag"><span class="bag-handle"></span><span class="bag-label">P&middot;O&middot;M&middot;O&middot;N&middot;A</span></div>
+    <div class="phone"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="planner"><b>Spring</b><span></span></div>
+    <div class="gel"><i></i><i></i><i></i><i></i></div>
+    <div class="paper"><b>R&Eacute;SUM&Eacute;</b><i></i><i></i><i></i><i></i></div>
+  </div>
+  <p class="callout c-phone"><b>Wardrobe Studio</b> a digital closet with an AI stylist.</p>
+  <p class="callout c-planner"><b>Fivefold</b> semester planner for the 5Cs, with 5C Product Space.</p>
+  <p class="callout c-gel"><b>GelDoctor</b> gel electrophoresis analysis, with P-ai.</p>
+  <p class="callout c-paper"><b>R&eacute;sum&eacute;</b> one page, always packed. <a href="Davina-Liu-Resume.pdf" target="_blank" rel="noopener">Open ↗</a></p>
+</section>
+
+<!-- ============ 14 BUILD NOTES ============ -->
+<section class="page builds" data-title="The Build Notes">
+  <p class="kicker">The build notes</p>
+  <h2 class="builds-title">Three things<br><em>I made</em></h2>
+  <article class="build b1">
+    <span class="build-no">01</span>
+    <h3>Wardrobe Studio</h3>
+    <p>An interactive digital wardrobe with an optional AI stylist. Add photos of clothes, makeup and accessories, then play with outfit combinations. Built by prompting Claude, with Claude Code and Netlify.</p>
+    <div class="build-links"><a href="https://wardrobestudio.netlify.app/" target="_blank" rel="noopener">Visit ↗</a><a href="wardrobestudio.html">Project page</a></div>
+  </article>
+  <article class="build b2">
+    <span class="build-no">02</span>
+    <h3>Fivefold</h3>
+    <p>With three teammates from 5C Product Space. Students enter their major, year, course preferences and career goals; Fivefold builds a personal schedule, with RateMyProfessors links and two backup plans.</p>
+    <div class="build-links"><a href="https://fivefold-eight.vercel.app/" target="_blank" rel="noopener">Visit ↗</a><a href="fivefold.html">Project page</a></div>
+  </article>
+  <article class="build b3">
+    <span class="build-no">03</span>
+    <h3>GelDoctor</h3>
+    <p>With five teammates from P-ai. Upload a gel photo and GelDoctor uses a custom-trained YOLOv8-Nano model and semi-log sizing math to measure DNA fragments, give a PASS/FAIL verdict and write plain-English troubleshooting steps.</p>
+    <div class="build-links"><a href="https://geldoctor-web.onrender.com/" target="_blank" rel="noopener">Visit ↗</a><a href="GelDoctor.html">Project page</a></div>
+  </article>
+</section>
+
+<!-- ============ 15 BEHIND THE ISSUE ============ -->
+<section class="page behind" data-title="Behind the Issue">
+  <p class="kicker">Behind the issue</p>
+  <h2 class="behind-title">The <em>Makeover</em></h2>
+  <div class="ba">
+    <figure class="polaroid ba-before">
+      <span class="tape" aria-hidden="true"></span>
+      <img src="magazine/img/site-before.jpg" alt="Screenshot of the original website in Quarto's dark Solar theme" decoding="async">
+      <figcaption>before: Solar theme</figcaption>
+    </figure>
+    <figure class="polaroid ba-after">
+      <span class="tape" aria-hidden="true"></span>
+      <img src="magazine/img/site-after.jpg" alt="Screenshot of the redesigned website in blush pink and ivory" decoding="async">
+      <figcaption>after: blush, ivory &amp; sage</figcaption>
+    </figure>
+  </div>
+  <ul class="changes">
+    <li>A custom CSS theme in blush pink, ivory and matcha sage</li>
+    <li>Résumé in the nav, plus a "Let's Connect" form</li>
+    <li>A page for every project, with the live sites embedded</li>
+    <li>Bigger, deeper versions of all six data stories</li>
+    <li><b>And now:</b> the whole site becomes a magazine you can flip through</li>
+  </ul>
+  <a class="readmore" href="presentation.html">See the slide presentation &rarr;</a>
+  <p class="colophon">Set in Bodoni Moda, Newsreader, Anton, Caveat &amp; DM Mono. Made with Quarto, R, HTML, CSS &amp; a little JavaScript.</p>
+</section>
+
+<!-- ============ 16 LETTERS TO THE EDITOR ============ -->
+<section class="page letters" data-title="Letters to the Editor">
+  <p class="kicker">Let's connect</p>
+  <h2 class="letters-title">Letters to the <em>Editor</em></h2>
+  <p class="letters-dek">Have a question, or just want to say hello? Write me a note.</p>
+  <form class="letter" action="https://formspree.io/f/myejdwqk" method="POST" novalidate>
+    <label for="lt-name">Your name</label>
+    <input id="lt-name" name="name" type="text" autocomplete="name" required placeholder="Who's writing?">
+    <p class="err" data-for="lt-name">Please add your name.</p>
+    <label for="lt-email">Your email</label>
+    <input id="lt-email" name="email" type="email" autocomplete="email" required placeholder="So I can write back">
+    <p class="err" data-for="lt-email">Please add a valid email address.</p>
+    <label for="lt-msg">Your message</label>
+    <textarea id="lt-msg" name="message" rows="4" required placeholder="Dear Davina,"></textarea>
+    <p class="err" data-for="lt-msg">Don't forget the letter itself.</p>
+    <button type="submit" class="send"><span>Send letter</span></button>
+    <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
+  <div class="letter-sent" hidden>
+    <p class="script">Thank you!</p>
+    <p>Your letter is on its way to my inbox. I'll write back soon.</p>
+    <button type="button" class="tag" data-reset-form>Write another</button>
+  </div>
+  <div class="letters-links">
+    <a href="mailto:davinaaliu555@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/davinaliu06/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a href="https://github.com/davinaaliu/davinaaliu.github.io" target="_blank" rel="noopener">GitHub ↗</a>
+  </div>
+</section>
+
+<!-- ============ 17 BACK COVER ============ -->
+<section class="page backcover" data-title="Back Cover" data-nofolio>
+  <div class="sketches light" aria-hidden="true">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+  <p class="bc-script script">thanks for reading</p>
+  <p class="bc-mast">DAVINA</p>
+  <p class="bc-line">Next issue: whatever I build next.</p>
+  <button type="button" class="bc-again" data-goto="0">Back to the cover &#8634;</button>
+  <div class="barcode light" aria-hidden="true"><i></i><small>VOL. 02 &middot; WINTER 2026</small></div>
+</section>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="chrome-bottom">
+  <button type="button" class="nav-btn prev" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 L8 12 L15 19"/></svg></button>
+  <div class="progress">
+    <p class="where" aria-live="polite"><span class="where-pp"></span><span class="where-title"></span></p>
+    <div class="rail" role="group" aria-label="Pages"></div>
+  </div>
+  <button type="button" class="nav-btn next" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19"/></svg></button>
+</footer>
+
+<div class="grain" aria-hidden="true"></div>
+<script src="magazine/magazine.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+# The site is pre-rendered by Quarto into docs/ (also what GitHub Pages serves),
+# so Netlify just publishes that folder. No build step is needed.
+[build]
+  publish = "docs"

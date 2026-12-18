@@ -1,13 +1,18 @@
 project:
   type: website
   output-dir: docs
+  # The homepage is a hand-built flip-through magazine (index.html + magazine/),
+  # copied into docs/ as-is on every render.
+  resources:
+    - index.html
+    - magazine/
 
 website:
   title: "Davina Liu"
   navbar:
     left:
-      - href: index.qmd
-        text: Home
+      - href: index.html
+        text: Magazine
       - text: Data Vizualizations
         menu:
           - text: Album Length vs Ratings
