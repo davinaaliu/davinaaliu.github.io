@@ -870,3 +870,9 @@ html:not(.js) .page { box-shadow: 0 10px 30px rgba(80,30,45,.25); max-width: 100
 .cover-editor { left: 138px; }
 .cover-editor { left: auto; right: 44px; top: 474px; transform: rotate(-4deg); font-size: 22px; }
 .cover-editor::before { content: '\2191  '; }
+
+/* "She's Obsessed!" polaroid with a real photo */
+.mini-polaroid { margin: 0; width: 122px; padding: 6px 6px 22px; }
+.mini-polaroid img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: #3a2f3a; }
+.mini-polaroid figcaption { position: absolute; left: 0; right: 0; bottom: 3px; text-align: center; font-family: var(--f-script); font-weight: 600; font-size: 15px; line-height: 1; }
+.o3 { left: 152px; top: 132px; }
