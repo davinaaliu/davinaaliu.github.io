@@ -27,6 +27,17 @@ website:
       - text: Resume
         href: Davina-Liu-Resume.pdf
         target: _blank
+      - text: Projects
+        menu:
+          - text: Wardrobe Studio
+            href: https://wardrobestudio.netlify.app/
+            target: _blank
+          - text: Fivefold
+            href: https://fivefold-eight.vercel.app/
+            target: _blank
+          - text: GelDoctor
+            href: https://geldoctor-web.onrender.com/
+            target: _blank
     
 
 format:
