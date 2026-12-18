@@ -15,3 +15,23 @@ execute:
   warning: false
   message: false
 ---
+
+## Before Photos
+
+<div style="display: flex; justify-content: center; gap: 20px; align-items: center;">
+  <img src="photo2.png" style="width: 45%; border-radius: 8px;">
+  <img src="photo1.png" style="width: 45%; border-radius: 8px;">
+</div>
+
+- theme: solar (from Quarto themes)
+- very simple, minimalistic design
+
+## Updated Theme
+
+<div style="display: flex; justify-content: center; gap: 20px; align-items: center;">
+  <img src="photo3.png" style="width: 45%; border-radius: 8px;">
+  <img src="photo4.png" style="width: 45%; border-radius: 8px;">
+</div>
+
+- theme: custom through styles.css
+- customized fonts, colors, and layout

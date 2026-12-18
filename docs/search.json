@@ -179,7 +179,7 @@
     "href": "presentation.html#before-photos",
     "title": "Website Presentation",
     "section": "Before Photos",
-    "text": "Before Photos"
+    "text": "Before Photos\n\n \n\n\ntheme: solar (from Quarto themes)\nvery simple, minimalistic design"
   },
   {
     "objectID": "taylorswift.html#introduction",
@@ -439,5 +439,19 @@
     "title": "Davina Liu",
     "section": "Let’s Connect",
     "text": "Let’s Connect\nI’d love to hear from you! Have a question or just want to say hello? Send me a message.\n\nYour Name \nYour Email \nYour Message\n\nSend Message"
+  },
+  {
+    "objectID": "presentation.html#updated-website",
+    "href": "presentation.html#updated-website",
+    "title": "Website Presentation",
+    "section": "Updated Website",
+    "text": "Updated Website"
+  },
+  {
+    "objectID": "presentation.html#updated-theme",
+    "href": "presentation.html#updated-theme",
+    "title": "Website Presentation",
+    "section": "Updated Theme",
+    "text": "Updated Theme\n\n \n\n\ntheme: custom through styles.css\ncustomized fonts, colors, and layout"
   }
 ]
