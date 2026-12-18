@@ -25,7 +25,8 @@ website:
       - text: Website Presentation
         href: presentation.qmd
       - text: Resume
-        href:
+        href: Davina-Liu-Resume.pdf
+        target: _blank
     
 
 format:
