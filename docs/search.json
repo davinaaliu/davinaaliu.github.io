@@ -179,7 +179,7 @@
     "href": "presentation.html#before-photos",
     "title": "Website Presentation",
     "section": "Before Photos",
-    "text": "Before Photos\n\n \n\n\ntheme: solar (from Quarto themes)\nvery simple, minimalistic design"
+    "text": "Before Photos\n\n \n\n\noriginal website using Quarto’s Solar theme\nsimple layout with limited customization\nwanted to make the website more personal and visually appealing"
   },
   {
     "objectID": "taylorswift.html#introduction",
@@ -452,6 +452,48 @@
     "href": "presentation.html#updated-theme",
     "title": "Website Presentation",
     "section": "Updated Theme",
-    "text": "Updated Theme\n\n \n\n\ntheme: custom through styles.css\ncustomized fonts, colors, and layout"
+    "text": "Updated Theme\n\n \n\n\ncreated a custom theme using CSS\nchanged the color palette to blush pink & ivory\ncustomized the navigation bar, buttons, spacing"
+  },
+  {
+    "objectID": "presentation.html#homepage-and-navigation",
+    "href": "presentation.html#homepage-and-navigation",
+    "title": "Website Presentation",
+    "section": "Homepage and Navigation",
+    "text": "Homepage and Navigation\n\n\n\n\nadded resume to the navigation bar\n“Let’s Connect” contact form\nsend messages directly through form using Formspree"
+  },
+  {
+    "objectID": "presentation.html#project-pages",
+    "href": "presentation.html#project-pages",
+    "title": "Website Presentation",
+    "section": "Project Pages",
+    "text": "Project Pages\n\n\n\n\nindividual pages for other projects\nchose to embed websites directly onto page for convienience by using HTML iframe"
+  },
+  {
+    "objectID": "presentation.html#before-theme",
+    "href": "presentation.html#before-theme",
+    "title": "Website Presentation",
+    "section": "Before Theme",
+    "text": "Before Theme\n\n \n\n\noriginal website using Quarto’s Solar theme\nsimple layout with limited customization\nwanted to make the website more personal and visually appealing"
+  },
+  {
+    "objectID": "presentation.html#new-improved-theme",
+    "href": "presentation.html#new-improved-theme",
+    "title": "Website Presentation",
+    "section": "New Improved Theme",
+    "text": "New Improved Theme\n\n \n\n\ncreated a custom theme using CSS\nchanged the color palette to blush pink & ivory\ncustomized the navigation bar, buttons, spacing"
+  },
+  {
+    "objectID": "presentation.html#update-projects-1-3",
+    "href": "presentation.html#update-projects-1-3",
+    "title": "Website Presentation",
+    "section": "Update Projects 1-3",
+    "text": "Update Projects 1-3\n\n \n\n\nTaylor Swift: compared album length to user score\nFriends: 6 main characters vs other characters & IMDb ratings\nEmily Dickinson: Looked beyond how often she used punctuation to explore patterns in her writing\nBroadway Musicals: Added more holiday seasons (instead of just Christmas) and dates to see ticket prices"
+  },
+  {
+    "objectID": "presentation.html#update-projects-4-6",
+    "href": "presentation.html#update-projects-4-6",
+    "title": "Website Presentation",
+    "section": "Update Projects 4-6",
+    "text": "Update Projects 4-6\n\n \n\n\nForbes: Added takeaways and what I would have done differently regarding data privacy\nStanford Open Policing: Expanded to compare traffic stop searches across cities in different states"
   }
 ]

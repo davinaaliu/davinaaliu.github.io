@@ -3,7 +3,7 @@
 /* Import Vogue Masthead, Italic Editorial & Clean Sans Fonts */
 @import url('https://googleapis.com');
 
-/* 1. Soft Blush-Pink Backdrop (Moodboards 1 & 3) */
+/* 1. Soft Blush-Pink Backdrop */
 body {
   background-color: #f3e1e6;
   color: #1c1a19;
@@ -45,7 +45,7 @@ h3, h4 {
   margin-top: 1.5rem;
 }
 
-/* 3. Warm Ivory Magazine Page Spread (Moodboard 2) */
+/* 3. Warm Ivory Magazine Page Spread */
 main.content {
   background-color: #fcfaf7;
   padding: 3rem 3.25rem;
@@ -114,6 +114,49 @@ a:hover {
   color: #ffffff;
 }
 
+/* 6. High-Contrast Matcha-Green Social Links (LinkedIn, GitHub, Email) */
+.about-links .about-link,
+.about-entity .about-link,
+a.about-link {
+  background-color: #5e7856 !important;   /* Solid matcha-sage fill */
+  border: 1.5px solid #465b40 !important; /* Deeper green border */
+  color: #fcfaf7 !important;              /* Crisp warm ivory text & icons */
+  font-family: 'DM Sans', sans-serif !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  text-decoration: none !important;
+  padding: 0.5rem 1.1rem !important;
+  border-radius: 3px !important;
+  opacity: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.4rem !important;
+  transition: background-color 0.2s ease, border-color 0.2s ease !important;
+}
+
+.about-links .about-link:hover,
+.about-entity .about-link:hover,
+a.about-link:hover {
+  background-color: #9e1b24 !important;   /* Editorial crimson hover */
+  border-color: #9e1b24 !important;
+  color: #fcfaf7 !important;
+}
+
+/* Footer links (in case social links are placed in page-footer) */
+.nav-footer a,
+footer.footer a {
+  color: #3f5439 !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+.nav-footer a:hover,
+footer.footer a:hover {
+  color: #9e1b24 !important;
+}
+
 /* 7. Pastel Zine Scrapbook Callout Cards */
 blockquote, .callout {
   background-color: #f6eaee;
@@ -133,7 +176,7 @@ main.content img:not(.about-image) {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-/* Contact Form */
+/* 9. Contact Form */
 .contact-form {
   max-width: 650px;
   margin: 2rem auto;

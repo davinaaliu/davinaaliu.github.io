@@ -16,22 +16,65 @@ execute:
   message: false
 ---
 
-## Before Photos
+## Before Theme
 
 <div style="display: flex; justify-content: center; gap: 20px; align-items: center;">
   <img src="photo2.png" style="width: 45%; border-radius: 8px;">
   <img src="photo1.png" style="width: 45%; border-radius: 8px;">
 </div>
 
-- theme: solar (from Quarto themes)
-- very simple, minimalistic design
+- original website using Quarto's Solar theme
+- simple layout with limited customization
+- wanted to make the website more personal and visually appealing
 
-## Updated Theme
+## New Improved Theme
 
 <div style="display: flex; justify-content: center; gap: 20px; align-items: center;">
   <img src="photo3.png" style="width: 45%; border-radius: 8px;">
   <img src="photo4.png" style="width: 45%; border-radius: 8px;">
 </div>
 
-- theme: custom through styles.css
-- customized fonts, colors, and layout
+- created a custom theme using CSS
+- changed the color palette to blush pink & ivory
+- customized the navigation bar, buttons, spacing
+
+## Homepage and Navigation
+
+<div style="display: flex; justify-content: center; gap: 20px; align-items: center;">
+  <img src="photo5.png" style="width: 600px; border-radius: 8px;">
+</div>
+
+- added resume to the navigation bar
+- "Let's Connect" contact form
+- send messages directly through form using Formspree
+
+## Project Pages
+
+<div style="display: flex; justify-content: center; gap: 20px; align-items: center;">
+  <img src="photo6.png" style="width: 600px; border-radius: 8px;">
+</div>
+
+- individual pages for other projects 
+- chose to embed websites directly onto page for convienience by using HTML iframe
+
+## Update Projects 1-3
+
+<div style="display: flex; justify-content: center; gap: 20px; align-items: center;">
+  <img src="photo7.png" style="width: 45%; border-radius: 8px;">
+  <img src="photo8.png" style="width: 45%; border-radius: 8px;">
+</div>
+
+- Taylor Swift: compared album length to user score 
+- Friends: 6 main characters vs other characters & IMDb ratings
+- Emily Dickinson: Looked beyond how often she used punctuation to explore patterns in her writing
+- Broadway Musicals: Added more holiday seasons (instead of just Christmas) and dates to see ticket prices
+
+## Update Projects 4-6
+
+<div style="display: flex; justify-content: center; gap: 20px; align-items: center;">
+  <img src="photo9.png" style="width: 45%; border-radius: 8px;">
+  <img src="photo10.png" style="width: 45%; border-radius: 8px;">
+</div>
+
+- Forbes: Added takeaways and what I would have done differently regarding data privacy
+- Stanford Open Policing: Expanded to compare traffic stop searches across cities in different states
